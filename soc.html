@@ -8,7 +8,9 @@
 <link rel="stylesheet" href="style.css">
 
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
     margin: 0;
@@ -36,7 +38,9 @@ body {
     margin: 0 0 40px;
 }
 
-.brand span { color: #00e6a0; }
+.brand span {
+    color: #00e6a0;
+}
 
 .nav-label {
     color: #71839b;
@@ -75,7 +79,9 @@ body {
     margin-bottom: 35px;
 }
 
-.topbar small { color: #8ea0b7; }
+.topbar small {
+    color: #8ea0b7;
+}
 
 .instructor {
     background: #14243a;
@@ -124,6 +130,19 @@ body {
     margin-top: 10px;
 }
 
+.soc-banner-image {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    height: 260px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 14px;
+    margin: 25px auto 0;
+    border: 1px solid #00e6a0;
+    box-shadow: 0 0 25px rgba(0,230,160,.15);
+}
+
 .section-title {
     font-size: 21px;
     margin: 32px 0 18px;
@@ -135,15 +154,23 @@ body {
     gap: 16px;
 }
 
-.stat-card, .module-card, .activity {
+.stat-card,
+.module-card,
+.activity {
     background: #101e31;
     border: 1px solid #23364d;
     border-radius: 13px;
     padding: 20px;
 }
 
-.stat-card small { color: #8ea0b7; }
-.stat-card h2 { color: #00e6a0; margin: 12px 0 5px; }
+.stat-card small {
+    color: #8ea0b7;
+}
+
+.stat-card h2 {
+    color: #00e6a0;
+    margin: 12px 0 5px;
+}
 
 .progress-track {
     background: #26364b;
@@ -164,10 +191,12 @@ body {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
+    align-items: start;
 }
 
 .module-card {
     transition: .2s;
+    min-width: 0;
 }
 
 .module-card:hover {
@@ -181,7 +210,10 @@ body {
     letter-spacing: 1px;
 }
 
-.module-card h3 { margin: 12px 0; }
+.module-card h3 {
+    margin: 12px 0;
+}
+
 .module-card p {
     color: #9eafc2;
     line-height: 1.6;
@@ -198,6 +230,10 @@ body {
     margin-top: 10px;
 }
 
+.module-card button:hover {
+    background: #153b3a;
+}
+
 .lesson {
     display: none;
     background: #091525;
@@ -206,10 +242,43 @@ body {
     border-radius: 9px;
     color: #b9c8d8;
     line-height: 1.8;
+    overflow-wrap: break-word;
 }
 
-.lesson.show { display: block; }
-.lesson h4 { color: #00e6a0; }
+.lesson.show {
+    display: block;
+}
+
+.lesson h2,
+.lesson h3,
+.lesson h4 {
+    color: #00e6a0;
+}
+
+.lesson h3 {
+    margin-top: 25px;
+}
+
+.lesson hr {
+    border: 0;
+    border-top: 1px solid #26364b;
+    margin: 20px 0;
+}
+
+.lesson label {
+    display: inline-block;
+    margin: 5px 0;
+    cursor: pointer;
+}
+
+.lesson input[type="radio"] {
+    accent-color: #00e6a0;
+}
+
+.quiz-result {
+    font-weight: bold;
+    margin-top: 12px;
+}
 
 .activity {
     color: #b9c8d8;
@@ -225,19 +294,53 @@ footer {
 }
 
 @media(max-width: 800px) {
-    .sidebar { width: 190px; }
-    .stats { grid-template-columns: 1fr; }
+    .sidebar {
+        width: 190px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media(max-width: 600px) {
-    .dashboard { display: block; }
-    .sidebar { width: 100%; padding: 16px; }
-    .brand { margin-bottom: 15px; }
-    .sidebar a { display: inline-block; padding: 9px; }
-    .nav-label { display: none; }
-    .main { padding: 20px 16px; }
-    .module-grid { grid-template-columns: 1fr; }
-    .welcome { padding: 24px; }
+    .dashboard {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 16px;
+    }
+
+    .brand {
+        margin-bottom: 15px;
+    }
+
+    .sidebar a {
+        display: inline-block;
+        padding: 9px;
+    }
+
+    .nav-label {
+        display: none;
+    }
+
+    .main {
+        padding: 20px 16px;
+    }
+
+    .module-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome {
+        padding: 24px;
+    }
+
+    .soc-banner-image {
+        height: 190px;
+    }
 }
 </style>
 </head>
@@ -247,6 +350,7 @@ footer {
 <div class="dashboard">
 
 <aside class="sidebar">
+
     <div class="brand">Cyber<span>Academy</span></div>
 
     <div class="nav-label">LEARNING PORTAL</div>
@@ -258,6 +362,7 @@ footer {
 
     <div class="nav-label">INSTRUCTOR</div>
     <a href="index.html#instructor">♙ M Amir</a>
+
 </aside>
 
 <main class="main">
@@ -271,19 +376,36 @@ footer {
     </div>
 
     <section class="welcome" id="overview">
+
         <p class="tag">PROFESSIONAL TRAINING PROGRAM</p>
-        <h1>Security Operations Center<br>Analyst Academy</h1>
+
+        <h1>
+            Security Operations Center<br>
+            Analyst Academy
+        </h1>
+
         <p>
             Build practical SOC Analyst skills through structured
             learning, security investigations, SIEM technologies,
             threat detection and incident response.
         </p>
+
         <a href="#modules" class="btn">Explore Course →</a>
+
+        <img
+            src="soc-monitoring.png"
+            alt="CyberAcademy SOC Monitoring Center"
+            class="soc-banner-image"
+        >
+
     </section>
 
-    <h2 class="section-title" id="progress">Your Learning Overview</h2>
+    <h2 class="section-title" id="progress">
+        Your Learning Overview
+    </h2>
 
     <div class="stats">
+
         <div class="stat-card">
             <small>COURSE MODULES</small>
             <h2>06</h2>
@@ -299,132 +421,597 @@ footer {
         <div class="stat-card">
             <small>COURSE PROGRESS</small>
             <h2 id="progressText">0%</h2>
+
             <div class="progress-track">
                 <div class="progress-fill" id="progressFill"></div>
             </div>
-            <small id="progressDetail">0 of 6 modules completed</small>
+
+            <small id="progressDetail">
+                0 of 6 modules completed
+            </small>
         </div>
+
     </div>
 
-    <h2 class="section-title" id="modules">SOC Analyst Learning Path</h2>
+    <h2 class="section-title" id="modules">
+        SOC Analyst Learning Path
+    </h2>
 
     <div class="module-grid">
 
+        <!-- MODULE 01 -->
+
         <div class="module-card">
+
             <span class="module-number">MODULE 01</span>
+
             <h3>🛡 SOC Fundamentals</h3>
-            <p>SOC architecture, analyst responsibilities, L1/L2/L3 roles, alert lifecycle and security operations.</p>
-            <button onclick="toggleLesson('l1')">View Module →</button>
+
+            <p>
+                SOC architecture, analyst responsibilities,
+                L1/L2/L3 roles, alert lifecycle and security operations.
+            </p>
+
+            <button onclick="toggleLesson('l1')">
+                View Module →
+            </button>
+
             <div class="lesson" id="l1">
-                <h4>What you will learn</h4>
+
+                <h2>Module 01: SOC Fundamentals</h2>
+
+                <p>
+                    <b>Level:</b> Beginner to Professional |
+                    <b>Topic:</b> Security Operations
+                </p>
+
+                <hr>
+
+                <h3>1. What is a Security Operations Center?</h3>
+
+                <p>
+                    A Security Operations Center (SOC) is a centralized
+                    team responsible for continuously monitoring,
+                    detecting, investigating and responding to
+                    cybersecurity threats across an organization's
+                    IT infrastructure.
+                </p>
+
+                <h4>Main responsibilities of a SOC</h4>
+
                 <ul>
-                    <li>What is a Security Operations Center?</li>
-                    <li>SOC architecture and team structure.</li>
-                    <li>Responsibilities of a SOC L1 analyst.</li>
-                    <li>Alert triage and escalation process.</li>
+                    <li>Monitor endpoints, servers and network activity.</li>
+                    <li>Detect suspicious activities and security incidents.</li>
+                    <li>Investigate alerts using logs and security tools.</li>
+                    <li>Identify Indicators of Compromise (IOCs).</li>
+                    <li>Escalate confirmed or complex incidents.</li>
+                    <li>Document investigations and response actions.</li>
                 </ul>
-                <p><b>Practical task:</b> Analyze a sample security alert and identify its severity.</p>
+
+                <h3>2. SOC Architecture</h3>
+
+                <p>
+                    A SOC collects security data from different systems.
+                    A SIEM platform analyzes this data and generates alerts
+                    for security analysts.
+                </p>
+
+                <div style="background:#101e31;padding:18px;border-radius:10px;margin:15px 0;text-align:center;">
+
+                    <div style="background:#183b4b;padding:15px;border-radius:8px;">
+                        <b>DATA SOURCES</b>
+                        <p>Windows | Linux | Firewall | Network | Applications</p>
+                    </div>
+
+                    <div style="color:#00e6a0;font-size:25px;padding:8px;">↓</div>
+
+                    <div style="background:#16453e;padding:15px;border-radius:8px;">
+                        <b>SIEM PLATFORM</b>
+                        <p>Wazuh | Splunk | Microsoft Sentinel</p>
+                        <small>Log Collection • Correlation • Alert Generation</small>
+                    </div>
+
+                    <div style="color:#00e6a0;font-size:25px;padding:8px;">↓</div>
+
+                    <div style="background:#183b4b;padding:15px;border-radius:8px;">
+                        <b>SOC ANALYST</b>
+                        <p>Monitor → Triage → Investigate → Escalate</p>
+                    </div>
+
+                    <div style="color:#00e6a0;font-size:25px;padding:8px;">↓</div>
+
+                    <div style="background:#16453e;padding:15px;border-radius:8px;">
+                        <b>INCIDENT RESPONSE</b>
+                        <p>Containment | Recovery | Documentation</p>
+                    </div>
+
+                </div>
+
+                <h3>3. SOC Analyst Levels</h3>
+
+                <h4>SOC L1 — Alert Monitoring & Triage</h4>
+
+                <ul>
+                    <li>Monitor SIEM alerts.</li>
+                    <li>Check alert severity and affected assets.</li>
+                    <li>Collect initial evidence.</li>
+                    <li>Escalate suspicious incidents to L2.</li>
+                </ul>
+
+                <h4>SOC L2 — Investigation & Incident Analysis</h4>
+
+                <ul>
+                    <li>Perform deeper log and endpoint investigation.</li>
+                    <li>Analyze suspicious IPs, hashes and processes.</li>
+                    <li>Determine incident scope and impact.</li>
+                    <li>Coordinate containment with authorized teams.</li>
+                </ul>
+
+                <h4>SOC L3 — Threat Hunting & Advanced Response</h4>
+
+                <ul>
+                    <li>Conduct advanced threat hunting.</li>
+                    <li>Investigate sophisticated attacks.</li>
+                    <li>Develop detection rules and improve security controls.</li>
+                    <li>Support advanced incident response.</li>
+                </ul>
+
+                <h3>4. Real SOC Investigation Scenario</h3>
+
+                <p>
+                    <b>Scenario:</b> Wazuh detects multiple failed SSH login attempts.
+                </p>
+
+                <div style="background:#101e31;padding:16px;border-radius:9px;">
+
+                    <p><b>Example Security Alert</b></p>
+                    <p>Event: Multiple failed SSH logins</p>
+                    <p>Source IP: 192.168.1.50</p>
+                    <p>Target: Linux Server</p>
+                    <p>Username: admin</p>
+                    <p>Severity: High (example classification)</p>
+
+                </div>
+
+                <h4>How should a SOC L1 analyst investigate?</h4>
+
+                <ol>
+                    <li>Open the alert in the SIEM dashboard.</li>
+                    <li>Identify the source IP and destination server.</li>
+                    <li>Check the number and timing of failed attempts.</li>
+                    <li>Check whether any successful login followed.</li>
+                    <li>Review related events and affected account details.</li>
+                    <li>Document findings and escalate if suspicious.</li>
+                </ol>
+
+                <p>
+                    <b>Important:</b> Multiple failed logins can indicate
+                    brute-force activity, but they do not prove an attack
+                    by themselves. Analysts must validate the evidence.
+                </p>
+
+                <h3>5. Knowledge Check</h3>
+
+                <p>
+                    <b>Question:</b> What is the primary responsibility of a SOC?
+                </p>
+
+                <label>
+                    <input type="radio" name="socq1" value="a">
+                    Designing websites
+                </label><br>
+
+                <label>
+                    <input type="radio" name="socq1" value="b">
+                    Monitoring, detecting and responding to security threats
+                </label><br>
+
+                <label>
+                    <input type="radio" name="socq1" value="c">
+                    Managing employee salaries
+                </label><br>
+
+                <button class="btn" onclick="checkSOCQuiz()">
+                    Submit Answer
+                </button>
+
+                <p id="socQuizResult" class="quiz-result"></p>
+
+                <hr>
+
+                <h3>Module Assignment</h3>
+
+                <p>
+                    Explain how a SOC L1 analyst would investigate
+                    multiple failed SSH login attempts. Include:
+                </p>
+
+                <ul>
+                    <li>Source IP address</li>
+                    <li>Target system</li>
+                    <li>Failed login count</li>
+                    <li>Evidence of successful login, if any</li>
+                    <li>Recommended escalation action</li>
+                </ul>
+
+                <p><b>Instructor:</b> M Amir | CyberAcademy</p>
+
             </div>
+
         </div>
 
+        <!-- MODULE 02 -->
+
         <div class="module-card">
+
             <span class="module-number">MODULE 02</span>
+
             <h3>🌐 Networking for SOC</h3>
-            <p>Understand network communication, protocols, ports, DNS, ARP, DHCP and firewall traffic.</p>
-            <button onclick="toggleLesson('l2')">View Module →</button>
+
+            <p>
+                Understand network communication, protocols, ports,
+                DNS, ARP, DHCP and firewall traffic.
+            </p>
+
+            <button onclick="toggleLesson('l2')">
+                View Module →
+            </button>
+
             <div class="lesson" id="l2">
-                <h4>What you will learn</h4>
+
+                <h2>Module 02: Networking for SOC</h2>
+
+                <p>
+                    Understand how computers communicate and how
+                    SOC analysts investigate suspicious network activity.
+                </p>
+
+                <hr>
+
+                <h3>1. IP Address and MAC Address</h3>
+
+                <p>
+                    <b>IP Address:</b> A logical address used to identify
+                    a device on a network.
+                </p>
+
+                <p><b>Example:</b> 192.168.1.10</p>
+
+                <p>
+                    <b>MAC Address:</b> A hardware network interface
+                    address used for communication on a local network.
+                </p>
+
+                <p>
+                    <b>SOC relevance:</b> Analysts use IP addresses
+                    to investigate suspicious connections and identify
+                    affected devices.
+                </p>
+
+                <h3>2. OSI Model — 7 Layers</h3>
+
                 <ul>
-                    <li>OSI and TCP/IP models.</li>
-                    <li>TCP, UDP, ICMP and common ports.</li>
-                    <li>DNS, ARP and DHCP investigation.</li>
-                    <li>Firewall and network traffic analysis.</li>
+                    <li>Layer 7 — Application: HTTP, DNS, FTP</li>
+                    <li>Layer 6 — Presentation: Data formatting and encryption</li>
+                    <li>Layer 5 — Session: Manages communication sessions</li>
+                    <li>Layer 4 — Transport: TCP and UDP</li>
+                    <li>Layer 3 — Network: IP and routing</li>
+                    <li>Layer 2 — Data Link: MAC and Ethernet</li>
+                    <li>Layer 1 — Physical: Cables and signals</li>
                 </ul>
-                <p><b>Practical task:</b> Inspect network packets using Wireshark.</p>
+
+                <p>
+                    <b>SOC example:</b> A suspicious connection to
+                    port 443 can be investigated at the transport
+                    and application layers.
+                </p>
+
+                <h3>3. TCP vs UDP</h3>
+
+                <p>
+                    <b>TCP:</b> Connection-oriented and provides
+                    reliable, ordered data delivery.
+                </p>
+
+                <p>
+                    <b>UDP:</b> Connectionless and does not guarantee
+                    delivery or ordering.
+                </p>
+
+                <ul>
+                    <li>TCP examples: HTTPS, SSH, FTP</li>
+                    <li>UDP examples: DNS queries, DHCP, streaming</li>
+                </ul>
+
+                <h3>4. ARP and APIPA</h3>
+
+                <p>
+                    <b>ARP:</b> Resolves an IPv4 address to a MAC address
+                    on a local network.
+                </p>
+
+                <p>
+                    <b>Example:</b> A computer uses ARP to discover
+                    the MAC address of its default gateway.
+                </p>
+
+                <p>
+                    <b>APIPA:</b> A device may automatically assign
+                    itself an address in the 169.254.x.x range when
+                    it cannot obtain an IPv4 address from DHCP.
+                </p>
+
+                <p>
+                    <b>SOC relevance:</b> Unexpected ARP activity may
+                    indicate ARP spoofing. Repeated APIPA addresses
+                    may indicate DHCP problems.
+                </p>
+
+                <h3>5. DNS and DHCP</h3>
+
+                <p>
+                    <b>DNS:</b> Translates domain names into IP addresses.
+                </p>
+
+                <p><b>Example:</b> example.com → an IP address.</p>
+
+                <p>
+                    <b>DHCP:</b> Automatically provides network settings
+                    such as IP address, gateway and DNS server.
+                </p>
+
+                <p>
+                    <b>SOC investigation:</b> Review unusual DNS queries,
+                    suspicious domains and unexpected DHCP activity.
+                </p>
+
+                <h3>6. Common Network Ports</h3>
+
+                <ul>
+                    <li>21 — FTP</li>
+                    <li>22 — SSH</li>
+                    <li>23 — Telnet</li>
+                    <li>25 — SMTP</li>
+                    <li>53 — DNS</li>
+                    <li>80 — HTTP</li>
+                    <li>443 — HTTPS</li>
+                    <li>3389 — RDP</li>
+                </ul>
+
+                <p>
+                    <b>SOC example:</b> Repeated connection attempts
+                    to port 22 may indicate SSH brute-force activity.
+                </p>
+
+                <h3>7. Firewall and Network Traffic</h3>
+
+                <p>
+                    A firewall monitors and controls network traffic
+                    according to security rules.
+                </p>
+
+                <ul>
+                    <li>Inbound traffic — Traffic entering a system or network.</li>
+                    <li>Outbound traffic — Traffic leaving a system or network.</li>
+                    <li>Allow — Permits matching traffic.</li>
+                    <li>Deny — Blocks matching traffic.</li>
+                </ul>
+
+                <p>
+                    <b>SOC task:</b> Investigate unexpected outbound
+                    connections and repeated blocked connection attempts.
+                </p>
+
+                <h3>8. Practical Wireshark Lab</h3>
+
+                <p>
+                    <b>Objective:</b> Identify DNS and TCP traffic
+                    in a packet capture.
+                </p>
+
+                <ol>
+                    <li>Open Wireshark in your lab environment.</li>
+                    <li>Select your active network interface.</li>
+                    <li>Start packet capture.</li>
+                    <li>Visit a website or generate DNS traffic.</li>
+                    <li>Apply the display filter: <b>dns</b></li>
+                    <li>Next, apply: <b>tcp</b></li>
+                    <li>Inspect source IP, destination IP and protocol.</li>
+                </ol>
+
+                <p>
+                    <b>Analyst report:</b> Record what traffic you observed
+                    and whether anything appeared unusual.
+                </p>
+
+                <h3>9. Knowledge Check</h3>
+
+                <p>
+                    <b>Question:</b> Which protocol translates domain
+                    names into IP addresses?
+                </p>
+
+                <label>
+                    <input type="radio" name="netq1" value="a">
+                    DHCP
+                </label><br>
+
+                <label>
+                    <input type="radio" name="netq1" value="b">
+                    DNS
+                </label><br>
+
+                <label>
+                    <input type="radio" name="netq1" value="c">
+                    ARP
+                </label><br>
+
+                <button class="btn" onclick="checkNetworkQuiz()">
+                    Submit Answer
+                </button>
+
+                <p id="netQuizResult" class="quiz-result"></p>
+
+                <hr>
+
+                <h3>10. Module Assignment</h3>
+
+                <p>
+                    Explain the difference between TCP and UDP.
+                    Also identify what a SOC analyst should investigate
+                    when a device repeatedly connects to an unknown
+                    external IP address.
+                </p>
+
+                <p><b>Instructor:</b> M Amir | CyberAcademy</p>
+
             </div>
+
         </div>
 
+        <!-- MODULE 03 -->
+
         <div class="module-card">
+
             <span class="module-number">MODULE 03</span>
             <h3>🐧 Linux & Windows Security</h3>
-            <p>Investigate operating system logs, authentication events, processes and command-line activity.</p>
+
+            <p>
+                Investigate operating system logs, authentication events,
+                processes and command-line activity.
+            </p>
+
             <button onclick="toggleLesson('l3')">View Module →</button>
+
             <div class="lesson" id="l3">
+
                 <h4>What you will learn</h4>
+
                 <ul>
                     <li>Linux filesystem and essential commands.</li>
                     <li>Linux authentication logs.</li>
                     <li>Windows Event Viewer and Security logs.</li>
                     <li>PowerShell investigation basics.</li>
                 </ul>
+
                 <p><b>Practical task:</b> Investigate failed SSH login attempts.</p>
+
             </div>
+
         </div>
 
+        <!-- MODULE 04 -->
+
         <div class="module-card">
+
             <span class="module-number">MODULE 04</span>
             <h3>📊 SIEM Technologies</h3>
-            <p>Learn how SIEM platforms collect, correlate and analyze security events.</p>
+
+            <p>
+                Learn how SIEM platforms collect, correlate
+                and analyze security events.
+            </p>
+
             <button onclick="toggleLesson('l4')">View Module →</button>
+
             <div class="lesson" id="l4">
+
                 <h4>What you will learn</h4>
+
                 <ul>
                     <li>SIEM architecture and log ingestion.</li>
                     <li>Wazuh deployment and agent management.</li>
                     <li>Rules, alerts and dashboards.</li>
                     <li>Splunk search fundamentals.</li>
                 </ul>
+
                 <p><b>Practical task:</b> Investigate authentication alerts in Wazuh.</p>
+
             </div>
+
         </div>
 
+        <!-- MODULE 05 -->
+
         <div class="module-card">
+
             <span class="module-number">MODULE 05</span>
             <h3>🔍 Threat Detection</h3>
-            <p>Identify suspicious activity, malicious indicators and unusual system or network behavior.</p>
+
+            <p>
+                Identify suspicious activity, malicious indicators
+                and unusual system or network behavior.
+            </p>
+
             <button onclick="toggleLesson('l5')">View Module →</button>
+
             <div class="lesson" id="l5">
+
                 <h4>What you will learn</h4>
+
                 <ul>
                     <li>Brute-force detection.</li>
                     <li>Indicators of Compromise (IOCs).</li>
                     <li>Hash and IP reputation analysis.</li>
                     <li>Threat hunting fundamentals.</li>
                 </ul>
+
                 <p><b>Practical task:</b> Investigate a suspicious IP and file hash.</p>
+
             </div>
+
         </div>
 
+        <!-- MODULE 06 -->
+
         <div class="module-card">
+
             <span class="module-number">MODULE 06</span>
             <h3>🚨 Incident Response</h3>
-            <p>Learn incident handling, evidence collection, containment, documentation and escalation.</p>
+
+            <p>
+                Learn incident handling, evidence collection,
+                containment, documentation and escalation.
+            </p>
+
             <button onclick="toggleLesson('l6')">View Module →</button>
+
             <div class="lesson" id="l6">
+
                 <h4>What you will learn</h4>
+
                 <ul>
                     <li>Incident identification and triage.</li>
                     <li>Evidence collection and preservation.</li>
                     <li>Containment and escalation.</li>
                     <li>Professional SOC incident reporting.</li>
                 </ul>
+
                 <p><b>Practical task:</b> Prepare a SOC L1 incident report.</p>
+
             </div>
+
         </div>
 
     </div>
 
-    <h2 class="section-title" id="labs">Practical Training Labs</h2>
+    <h2 class="section-title" id="labs">
+        Practical Training Labs
+    </h2>
 
     <div class="activity">
+
         <h3>⌘ Hands-on SOC Investigation</h3>
-        <p>Upcoming practical exercises will include:</p>
+
+        <p>Practical exercises will include:</p>
+
         <ul>
             <li>Detecting SSH brute-force attacks with Wazuh.</li>
             <li>Analyzing Windows Defender security events.</li>
             <li>Investigating suspicious IP addresses and file hashes.</li>
             <li>Creating an incident report and escalating to SOC L2.</li>
         </ul>
+
     </div>
 
     <footer>
@@ -435,9 +1022,51 @@ footer {
 </div>
 
 <script>
+
 function toggleLesson(id) {
     document.getElementById(id).classList.toggle("show");
 }
+
+function checkSOCQuiz() {
+
+    const answer = document.querySelector('input[name="socq1"]:checked');
+    const result = document.getElementById("socQuizResult");
+
+    if (!answer) {
+        result.textContent = "Please select an answer first.";
+        result.style.color = "#ff7777";
+        return;
+    }
+
+    if (answer.value === "b") {
+        result.textContent = "Correct! You understand the SOC's primary responsibility.";
+        result.style.color = "#00e6a0";
+    } else {
+        result.textContent = "Incorrect. Review Module 01 and try again.";
+        result.style.color = "#ff7777";
+    }
+}
+
+function checkNetworkQuiz() {
+
+    const answer = document.querySelector('input[name="netq1"]:checked');
+    const result = document.getElementById("netQuizResult");
+
+    if (!answer) {
+        result.textContent = "Please select an answer first.";
+        result.style.color = "#ff7777";
+        return;
+    }
+
+    if (answer.value === "b") {
+        result.textContent = "Correct! DNS translates domain names into IP addresses.";
+        result.style.color = "#00e6a0";
+    } else {
+        result.textContent = "Incorrect. Review Section 5 and try again.";
+        result.style.color = "#ff7777";
+    }
+}
+
 </script>
 
 </body>
