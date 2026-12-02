@@ -4,9 +4,68 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SOC Analyst Course | CyberAcademy</title>
+    <title>SOC Analyst Academy | CyberAcademy</title>
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .soc-dashboard {
+            padding: 70px 8%;
+            text-align: center;
+        }
+
+        .module-list {
+            max-width: 850px;
+            margin: 35px auto;
+            display: grid;
+            gap: 18px;
+        }
+
+        .module {
+            background: #111f32;
+            border: 1px solid #23384b;
+            border-radius: 12px;
+            padding: 22px;
+            text-align: left;
+        }
+
+        .module h3 {
+            color: #00e6a0;
+            margin-bottom: 10px;
+        }
+
+        .module p {
+            color: #b9c5d3;
+            margin-bottom: 15px;
+        }
+
+        .lesson-content {
+            display: none;
+            padding: 18px;
+            margin-top: 15px;
+            background: #08111f;
+            border-radius: 8px;
+            color: #b9c5d3;
+        }
+
+        .lesson-content h4 {
+            color: #00e6a0;
+            margin: 12px 0 6px;
+        }
+
+        .lesson-content ul {
+            padding-left: 22px;
+        }
+
+        .lesson-content li {
+            margin: 6px 0;
+        }
+
+        .lesson-content.show {
+            display: block;
+        }
+    </style>
 </head>
+
 <body>
 
 <header>
@@ -21,53 +80,113 @@
 <section class="hero">
     <div class="hero-content">
         <p class="tag">CYBERACADEMY TRAINING PROGRAM</p>
-        <h1>SOC Analyst <span>Course</span></h1>
+        <h1>SOC Analyst <span>Academy</span></h1>
         <p>Learn Security Operations, SIEM, Threat Detection
-        and Incident Response through practical training.</p>
-        <a href="#lessons" class="btn">Start Learning</a>
+        and Incident Response with M Amir.</p>
+        <a href="#modules" class="btn">Start Learning</a>
     </div>
 </section>
 
-<section class="courses" id="lessons">
+<section class="soc-dashboard" id="modules">
+
     <p class="tag">YOUR LEARNING JOURNEY</p>
     <h2>SOC Analyst Course Modules</h2>
 
-    <div class="course-container">
+    <div class="module-list">
 
-        <div class="course-card">
-            <h3>Module 01</h3>
-            <h2>SOC Fundamentals</h2>
-            <p>Understand SOC operations, analyst roles and security monitoring.</p>
+        <div class="module">
+            <h3>Module 01 – SOC Fundamentals</h3>
+            <p>Understand SOC operations and the role of an analyst.</p>
+            <button class="btn" onclick="toggleLesson('lesson1')">Start Lesson</button>
+
+            <div class="lesson-content" id="lesson1">
+                <h4>What is SOC?</h4>
+                <p>SOC stands for Security Operations Center. It monitors, detects, analyzes and responds to cybersecurity threats.</p>
+                <h4>What does a SOC Analyst do?</h4>
+                <ul>
+                    <li>Monitor security alerts.</li>
+                    <li>Investigate suspicious activities.</li>
+                    <li>Analyze system and network logs.</li>
+                    <li>Escalate serious incidents.</li>
+                </ul>
+            </div>
         </div>
 
-        <div class="course-card">
-            <h3>Module 02</h3>
-            <h2>Networking Basics</h2>
-            <p>Learn TCP/IP, DNS, ARP, ports, protocols and firewalls.</p>
+        <div class="module">
+            <h3>Module 02 – Networking Basics</h3>
+            <p>Learn IP addressing, DNS, ARP, ports and protocols.</p>
+            <button class="btn" onclick="toggleLesson('lesson2')">Start Lesson</button>
+            <div class="lesson-content" id="lesson2">
+                <h4>Networking Fundamentals</h4>
+                <p>Networking allows computers and devices to communicate.</p>
+                <ul>
+                    <li>IP Address – identifies a device on a network.</li>
+                    <li>DNS – translates domain names into IP addresses.</li>
+                    <li>ARP – finds a MAC address using an IPv4 address on a local network.</li>
+                    <li>TCP – provides reliable communication.</li>
+                </ul>
+            </div>
         </div>
 
-        <div class="course-card">
-            <h3>Module 03</h3>
-            <h2>Linux Fundamentals</h2>
-            <p>Learn Linux commands, logs and system investigation.</p>
+        <div class="module">
+            <h3>Module 03 – Linux Fundamentals</h3>
+            <p>Learn Linux commands and log investigation.</p>
+            <button class="btn" onclick="toggleLesson('lesson3')">Start Lesson</button>
+            <div class="lesson-content" id="lesson3">
+                <h4>Basic Linux Commands</h4>
+                <ul>
+                    <li>pwd – show current directory.</li>
+                    <li>ls – list files.</li>
+                    <li>whoami – show current user.</li>
+                    <li>journalctl – inspect system logs.</li>
+                </ul>
+            </div>
         </div>
 
-        <div class="course-card">
-            <h3>Module 04</h3>
-            <h2>SIEM Technology</h2>
+        <div class="module">
+            <h3>Module 04 – SIEM Technology</h3>
             <p>Explore Wazuh, Splunk and security event monitoring.</p>
+            <button class="btn" onclick="toggleLesson('lesson4')">Start Lesson</button>
+            <div class="lesson-content" id="lesson4">
+                <h4>What is SIEM?</h4>
+                <p>SIEM stands for Security Information and Event Management. It collects and analyzes security events.</p>
+                <ul>
+                    <li>Wazuh</li>
+                    <li>Splunk</li>
+                    <li>Microsoft Sentinel</li>
+                </ul>
+            </div>
         </div>
 
-        <div class="course-card">
-            <h3>Module 05</h3>
-            <h2>Threat Detection</h2>
-            <p>Investigate suspicious activities, alerts and threats.</p>
+        <div class="module">
+            <h3>Module 05 – Threat Detection</h3>
+            <p>Investigate suspicious activities and security alerts.</p>
+            <button class="btn" onclick="toggleLesson('lesson5')">Start Lesson</button>
+            <div class="lesson-content" id="lesson5">
+                <h4>Threat Detection</h4>
+                <p>Threat detection involves identifying potentially malicious activities through logs, alerts and security tools.</p>
+                <ul>
+                    <li>Suspicious login attempts.</li>
+                    <li>Unusual network connections.</li>
+                    <li>Malware alerts.</li>
+                </ul>
+            </div>
         </div>
 
-        <div class="course-card">
-            <h3>Module 06</h3>
-            <h2>Incident Response</h2>
+        <div class="module">
+            <h3>Module 06 – Incident Response</h3>
             <p>Learn alert triage, investigation and escalation.</p>
+            <button class="btn" onclick="toggleLesson('lesson6')">Start Lesson</button>
+            <div class="lesson-content" id="lesson6">
+                <h4>Incident Response</h4>
+                <p>Incident response is the process of handling and managing security incidents.</p>
+                <ul>
+                    <li>Identify the alert.</li>
+                    <li>Investigate evidence.</li>
+                    <li>Contain the threat when authorized.</li>
+                    <li>Document and escalate the incident.</li>
+                </ul>
+            </div>
         </div>
 
     </div>
@@ -76,6 +195,12 @@
 <footer>
     <p>© 2026 CyberAcademy | Instructor: M Amir</p>
 </footer>
+
+<script>
+function toggleLesson(id) {
+    document.getElementById(id).classList.toggle("show");
+}
+</script>
 
 </body>
 </html>
