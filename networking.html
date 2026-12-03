@@ -1,0 +1,529 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Networking Academy | CyberAcademy</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #08111f;
+    color: #eaf1fa;
+}
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    background: #0d192b;
+    padding: 30px 20px;
+    border-right: 1px solid #1c334b;
+}
+
+.sidebar h2 {
+    color: #00e6a0;
+    margin-bottom: 35px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 13px;
+    color: #b9c5d3;
+    text-decoration: none;
+    border-radius: 7px;
+    margin-bottom: 8px;
+}
+
+.sidebar a:hover {
+    background: #183047;
+    color: #00e6a0;
+}
+
+.main {
+    margin-left: 250px;
+    padding: 35px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.topbar p {
+    color: #00e6a0;
+}
+
+.welcome {
+    background: linear-gradient(120deg, #102d43, #124c53);
+    padding: 45px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+}
+
+.tag {
+    color: #00e6a0;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.welcome h1 {
+    font-size: 36px;
+    margin-bottom: 15px;
+}
+
+.welcome p {
+    line-height: 1.8;
+    color: #d1e0ed;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.stat-card, .module-card, .activity {
+    background: #0d192b;
+    border: 1px solid #1c334b;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.stat-card h2 {
+    color: #00e6a0;
+    margin-bottom: 8px;
+}
+
+.section-title {
+    font-size: 25px;
+    margin: 35px 0 20px;
+}
+
+.module-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.module-card h3 {
+    color: #00e6a0;
+    margin-bottom: 12px;
+}
+
+.module-card p {
+    color: #b9c5d3;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.btn {
+    display: inline-block;
+    background: #00e6a0;
+    color: #08111f;
+    padding: 11px 17px;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #00c98c;
+}
+
+.lesson {
+    display: none;
+    margin-top: 20px;
+    padding: 20px;
+    background: #12243a;
+    border-radius: 10px;
+    line-height: 1.8;
+}
+
+.lesson.show {
+    display: block;
+}
+
+.lesson h4 {
+    color: #00e6a0;
+    margin: 15px 0 8px;
+}
+
+.lesson ul {
+    padding-left: 22px;
+}
+
+.activity {
+    margin-bottom: 15px;
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #8294a9;
+    margin-top: 35px;
+}
+
+.quiz-result {
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+@media(max-width: 800px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 15px;
+    }
+
+    .sidebar nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .sidebar a {
+        padding: 9px;
+        font-size: 13px;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 18px;
+    }
+
+    .stats, .module-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome {
+        padding: 25px;
+    }
+
+    .welcome h1 {
+        font-size: 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <h2>🌐 CyberAcademy</h2>
+
+    <nav>
+        <a href="index.html">⌂ Main Home</a>
+        <a href="#dashboard">▦ Dashboard</a>
+        <a href="#modules">▤ Course Modules</a>
+        <a href="#labs">⌘ Practical Labs</a>
+        <a href="#resources">📚 Resources</a>
+    </nav>
+
+    <p style="margin-top:30px;color:#00e6a0;">
+        INSTRUCTOR
+    </p>
+    <p style="margin-top:10px;">M Amir</p>
+
+</aside>
+
+<main class="main">
+
+    <div class="topbar">
+        <div>
+            <h2>Computer Networking Training</h2>
+            <p>Instructor: M Amir</p>
+        </div>
+        <span>PROFESSIONAL COURSE</span>
+    </div>
+
+    <section class="welcome" id="dashboard">
+
+        <p class="tag">PROFESSIONAL TRAINING PROGRAM</p>
+
+        <h1>Computer Networking Academy</h1>
+
+        <p>
+            Build strong networking skills from beginner to professional level.
+            Learn network communication, IP addressing, routing, switching,
+            network services and security through practical training.
+        </p>
+
+        <br>
+
+        <a href="#modules" class="btn">Explore Course Modules</a>
+
+    </section>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <h2>06</h2>
+            <p>Training Modules</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>04</h2>
+            <p>Practical Labs</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>Beginner</h2>
+            <p>Learning Level</p>
+        </div>
+
+    </section>
+
+    <h2 class="section-title" id="modules">
+        Networking Course Modules
+    </h2>
+
+    <div class="module-grid">
+
+        <div class="module-card">
+            <h3>Module 01 — Networking Fundamentals</h3>
+            <p>Understand networks, devices, LAN, WAN and network topologies.</p>
+            <button class="btn" onclick="toggleLesson('l1')">View Module</button>
+
+            <div class="lesson" id="l1">
+                <h4>1. What is Computer Networking?</h4>
+                <p>A computer network connects two or more devices so they can communicate and share resources.</p>
+
+                <h4>2. Types of Networks</h4>
+                <ul>
+                    <li>LAN — Local Area Network</li>
+                    <li>WAN — Wide Area Network</li>
+                    <li>MAN — Metropolitan Area Network</li>
+                    <li>PAN — Personal Area Network</li>
+                </ul>
+
+                <h4>3. Network Devices</h4>
+                <ul>
+                    <li>Router — Connects different networks.</li>
+                    <li>Switch — Connects devices inside a LAN.</li>
+                    <li>Hub — Sends data to all connected ports.</li>
+                    <li>Access Point — Provides wireless network access.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="module-card">
+            <h3>Module 02 — IP Addressing & Subnetting</h3>
+            <p>Learn IPv4, IPv6, subnet masks, private and public addresses.</p>
+            <button class="btn" onclick="toggleLesson('l2')">View Module</button>
+
+            <div class="lesson" id="l2">
+                <h4>1. What is an IP Address?</h4>
+                <p>An IP address is a logical address used to identify a device on an IP network.</p>
+
+                <h4>2. IPv4 Example</h4>
+                <p>192.168.1.10</p>
+
+                <h4>3. Private IP Ranges</h4>
+                <ul>
+                    <li>10.0.0.0 – 10.255.255.255</li>
+                    <li>172.16.0.0 – 172.31.255.255</li>
+                    <li>192.168.0.0 – 192.168.255.255</li>
+                </ul>
+
+                <h4>4. Subnet Mask</h4>
+                <p>Example: 255.255.255.0 (/24). It identifies the network and host portions of an IPv4 address.</p>
+
+                <h4>5. IPv6</h4>
+                <p>IPv6 uses 128-bit addresses, for example: 2001:db8::1.</p>
+            </div>
+        </div>
+
+        <div class="module-card">
+            <h3>Module 03 — OSI & TCP/IP Models</h3>
+            <p>Understand network layers, protocols and data communication.</p>
+            <button class="btn" onclick="toggleLesson('l3')">View Module</button>
+
+            <div class="lesson" id="l3">
+                <h4>OSI Model — 7 Layers</h4>
+                <ul>
+                    <li>7. Application — Network services for applications.</li>
+                    <li>6. Presentation — Data format and encryption.</li>
+                    <li>5. Session — Manages communication sessions.</li>
+                    <li>4. Transport — TCP and UDP.</li>
+                    <li>3. Network — IP addressing and routing.</li>
+                    <li>2. Data Link — MAC addressing and switching.</li>
+                    <li>1. Physical — Cables, signals and bits.</li>
+                </ul>
+
+                <h4>TCP/IP Model</h4>
+                <p>Application, Transport, Internet and Network Access layers.</p>
+            </div>
+        </div>
+
+        <div class="module-card">
+            <h3>Module 04 — Routing & Switching</h3>
+            <p>Learn how routers and switches forward network traffic.</p>
+            <button class="btn" onclick="toggleLesson('l4')">View Module</button>
+
+            <div class="lesson" id="l4">
+                <h4>Switching</h4>
+                <p>A switch forwards Ethernet frames using MAC address information.</p>
+
+                <h4>Routing</h4>
+                <p>A router forwards IP packets between different networks.</p>
+
+                <h4>Routing Protocols</h4>
+                <ul>
+                    <li>RIP — Routing Information Protocol.</li>
+                    <li>OSPF — Open Shortest Path First.</li>
+                    <li>EIGRP — Enhanced Interior Gateway Routing Protocol.</li>
+                    <li>BGP — Border Gateway Protocol.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="module-card">
+            <h3>Module 05 — Network Services & Protocols</h3>
+            <p>Study DNS, DHCP, ARP, HTTP, HTTPS, FTP and common ports.</p>
+            <button class="btn" onclick="toggleLesson('l5')">View Module</button>
+
+            <div class="lesson" id="l5">
+                <h4>Common Network Protocols</h4>
+                <ul>
+                    <li>DNS — Port 53: Resolves domain names.</li>
+                    <li>DHCP — Ports 67/68: Assigns IP configuration.</li>
+                    <li>HTTP — Port 80: Web communication.</li>
+                    <li>HTTPS — Port 443: Encrypted web communication.</li>
+                    <li>SSH — Port 22: Secure remote access.</li>
+                    <li>FTP — Ports 20/21: File transfer.</li>
+                    <li>RDP — Port 3389: Remote Desktop.</li>
+                </ul>
+
+                <h4>ARP</h4>
+                <p>ARP maps an IPv4 address to a MAC address on a local network.</p>
+            </div>
+        </div>
+
+        <div class="module-card">
+            <h3>Module 06 — Network Security</h3>
+            <p>Understand firewalls, ACLs, VPNs and network monitoring.</p>
+            <button class="btn" onclick="toggleLesson('l6')">View Module</button>
+
+            <div class="lesson" id="l6">
+                <h4>Firewall</h4>
+                <p>A firewall controls network traffic based on security rules.</p>
+
+                <h4>Access Control Lists</h4>
+                <p>ACLs permit or deny traffic according to configured conditions.</p>
+
+                <h4>VPN</h4>
+                <p>A Virtual Private Network provides an encrypted connection over an untrusted network.</p>
+
+                <h4>Network Monitoring</h4>
+                <p>Wireshark helps analysts capture and inspect network packets.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <h2 class="section-title" id="labs">Practical Networking Labs</h2>
+
+    <div class="activity">
+        <h3>⌘ Lab 01 — Basic Network Connectivity</h3>
+        <p>Use Windows Command Prompt:</p>
+        <p><code>ipconfig</code></p>
+        <p><code>ping 8.8.8.8</code></p>
+        <p>Observe IP configuration and test connectivity.</p>
+    </div>
+
+    <div class="activity">
+        <h3>⌘ Lab 02 — DNS Investigation</h3>
+        <p>Run:</p>
+        <p><code>nslookup google.com</code></p>
+        <p>Observe the DNS server and resolved IP address.</p>
+    </div>
+
+    <div class="activity">
+        <h3>⌘ Lab 03 — Network Route Analysis</h3>
+        <p>Run:</p>
+        <p><code>tracert 8.8.8.8</code></p>
+        <p>Observe the network hops between your computer and destination.</p>
+    </div>
+
+    <div class="activity">
+        <h3>⌘ Lab 04 — Packet Analysis</h3>
+        <p>Use Wireshark to capture traffic and apply these display filters:</p>
+        <p><code>dns</code></p>
+        <p><code>tcp</code></p>
+        <p><code>icmp</code></p>
+    </div>
+
+    <h2 class="section-title">Knowledge Check</h2>
+
+    <div class="activity">
+        <h3>Question 01</h3>
+        <p>Which device connects different IP networks?</p>
+
+        <label><input type="radio" name="q1" value="a"> Switch</label><br>
+        <label><input type="radio" name="q1" value="b"> Router</label><br>
+        <label><input type="radio" name="q1" value="c"> Hub</label><br><br>
+
+        <button class="btn" onclick="checkQuiz()">Submit Answer</button>
+
+        <p id="quizResult" class="quiz-result"></p>
+    </div>
+
+    <h2 class="section-title" id="resources">Learning Resources</h2>
+
+    <div class="activity">
+        <h3>Recommended Practice</h3>
+        <p>Use Cisco Packet Tracer, Wireshark and Windows Command Prompt to develop practical networking skills.</p>
+        <p>Instructor: M Amir</p>
+    </div>
+
+    <footer>
+        © 2026 CyberAcademy | Computer Networking Academy | Instructor: M Amir
+    </footer>
+
+</main>
+
+<script>
+function toggleLesson(id) {
+    document.getElementById(id).classList.toggle("show");
+}
+
+function checkQuiz() {
+    const answer = document.querySelector('input[name="q1"]:checked');
+    const result = document.getElementById("quizResult");
+
+    if (!answer) {
+        result.textContent = "Please select an answer first.";
+        result.style.color = "#ff7777";
+        return;
+    }
+
+    if (answer.value === "b") {
+        result.textContent = "Correct! A router connects different IP networks.";
+        result.style.color = "#00e6a0";
+    } else {
+        result.textContent = "Incorrect. Review Module 04 and try again.";
+        result.style.color = "#ff7777";
+    }
+}
+</script>
+
+</body>
+</html>

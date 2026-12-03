@@ -1,0 +1,682 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ethical Hacking Academy | CyberAcademy</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #08111f;
+    color: #fff;
+    line-height: 1.6;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    background: #0d192b;
+    padding: 28px 18px;
+    border-right: 1px solid #20344a;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 35px;
+}
+
+.logo span {
+    color: #00e6a0;
+}
+
+.sidebar h4 {
+    color: #71869c;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin: 25px 10px 12px;
+}
+
+.sidebar a {
+    display: block;
+    color: #b9c5d3;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 7px;
+    margin-bottom: 5px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #173247;
+    color: #00e6a0;
+}
+
+.main {
+    flex: 1;
+    min-width: 0;
+}
+
+.topbar {
+    background: #0d192b;
+    padding: 20px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #20344a;
+    gap: 15px;
+}
+
+.topbar p {
+    color: #9aabba;
+    font-size: 13px;
+}
+
+.instructor {
+    color: #00e6a0;
+    font-weight: bold;
+}
+
+.content {
+    padding: 35px;
+}
+
+.hero {
+    background: linear-gradient(120deg, #102e37, #102039);
+    border: 1px solid #24504d;
+    border-radius: 15px;
+    padding: 45px;
+    margin-bottom: 30px;
+}
+
+.tag {
+    color: #00e6a0;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 38px;
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #bdcbd7;
+    max-width: 700px;
+    margin-bottom: 22px;
+}
+
+.btn {
+    display: inline-block;
+    background: #00e6a0;
+    color: #06131c;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #00bd85;
+}
+
+.section-title {
+    font-size: 25px;
+    margin: 35px 0 18px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card,
+.module-card,
+.lab-card,
+.lesson-box {
+    background: #111f32;
+    border: 1px solid #23384b;
+    border-radius: 11px;
+    padding: 22px;
+}
+
+.stat-card h2 {
+    color: #00e6a0;
+    font-size: 28px;
+}
+
+.stat-card p,
+.module-card p,
+.lab-card p {
+    color: #aebdcb;
+    font-size: 14px;
+}
+
+.module-grid,
+.lab-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.module-number {
+    color: #00e6a0;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.module-card h3,
+.lab-card h3 {
+    margin-bottom: 9px;
+}
+
+.module-card p,
+.lab-card p {
+    margin-bottom: 17px;
+}
+
+.lesson-box {
+    display: none;
+    margin-top: 14px;
+    border-color: #00a879;
+}
+
+.lesson-box h4 {
+    color: #00e6a0;
+    margin: 15px 0 6px;
+}
+
+.lesson-box p,
+.lesson-box li {
+    color: #c1ccd8;
+    font-size: 14px;
+}
+
+.lesson-box ul {
+    padding-left: 22px;
+}
+
+.lesson-box code {
+    color: #00e6a0;
+    background: #08111f;
+    padding: 3px 6px;
+    border-radius: 4px;
+}
+
+.notice {
+    background: #142c35;
+    border-left: 4px solid #00e6a0;
+    padding: 17px;
+    border-radius: 6px;
+    margin: 20px 0;
+    color: #c6d5df;
+}
+
+.quiz {
+    background: #111f32;
+    border: 1px solid #23384b;
+    border-radius: 11px;
+    padding: 25px;
+    margin-top: 25px;
+}
+
+.quiz label {
+    display: block;
+    padding: 8px 0;
+    color: #c6d1dc;
+    cursor: pointer;
+}
+
+.quiz input {
+    margin-right: 8px;
+    accent-color: #00e6a0;
+}
+
+#quizResult {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+footer {
+    padding: 25px;
+    text-align: center;
+    color: #8294a7;
+    border-top: 1px solid #20344a;
+    margin-top: 40px;
+}
+
+@media (max-width: 850px) {
+    .sidebar {
+        width: 200px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    .layout {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .sidebar nav {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .sidebar a {
+        padding: 8px;
+    }
+
+    .topbar {
+        padding: 16px;
+        flex-wrap: wrap;
+    }
+
+    .content {
+        padding: 18px;
+    }
+
+    .hero {
+        padding: 25px;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .module-grid,
+    .lab-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <div class="logo">Cyber<span>Academy</span></div>
+
+    <h4>LEARNING PORTAL</h4>
+    <nav>
+        <a href="index.html">⌂ Home</a>
+        <a href="#dashboard" class="active">▦ Dashboard</a>
+        <a href="#modules">▤ Course Modules</a>
+        <a href="#labs">⌘ Practical Labs</a>
+        <a href="#quiz">✓ Knowledge Check</a>
+    </nav>
+
+    <h4>INSTRUCTOR</h4>
+    <a href="#instructor">♙ M Amir</a>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+    <div>
+        <h3>Ethical Hacking Training</h3>
+        <p>CyberAcademy / Professional Learning Portal</p>
+    </div>
+    <div class="instructor">Instructor: M Amir</div>
+</header>
+
+<div class="content" id="dashboard">
+
+<section class="hero">
+    <p class="tag">PROFESSIONAL TRAINING PROGRAM</p>
+    <h1>Ethical Hacking<br><span style="color:#00e6a0;">Academy</span></h1>
+    <p>
+        Learn ethical hacking fundamentals, reconnaissance, network
+        scanning, vulnerability assessment and web application security
+        through structured lessons and authorized practical labs.
+    </p>
+    <a href="#modules" class="btn">Explore Course</a>
+</section>
+
+<h2 class="section-title">Learning Overview</h2>
+
+<div class="stats">
+    <div class="stat-card">
+        <h2>06</h2>
+        <p>Course Modules</p>
+    </div>
+    <div class="stat-card">
+        <h2>04</h2>
+        <p>Practical Labs</p>
+    </div>
+    <div class="stat-card">
+        <h2>0%</h2>
+        <p>Course Progress</p>
+    </div>
+</div>
+
+<section id="modules">
+    <h2 class="section-title">Course Modules</h2>
+
+    <div class="module-grid">
+
+        <div class="module-card">
+            <div class="module-number">MODULE 01</div>
+            <h3>Introduction to Ethical Hacking</h3>
+            <p>Understand ethical hacking, cybersecurity principles, hacker types and professional responsibilities.</p>
+            <button class="btn" onclick="toggleLesson('lesson1', this)">View Module</button>
+
+            <div class="lesson-box" id="lesson1">
+                <h4>What is Ethical Hacking?</h4>
+                <p>Ethical hacking is the authorized process of testing systems, networks and applications to identify security weaknesses before malicious attackers exploit them.</p>
+
+                <h4>Types of Hackers</h4>
+                <ul>
+                    <li>White Hat: Authorized security professionals.</li>
+                    <li>Black Hat: Malicious attackers.</li>
+                    <li>Gray Hat: Individuals operating without clear authorization.</li>
+                </ul>
+
+                <h4>Five Phases of a Security Assessment</h4>
+                <ol>
+                    <li>Planning and authorization</li>
+                    <li>Reconnaissance</li>
+                    <li>Scanning and enumeration</li>
+                    <li>Vulnerability assessment</li>
+                    <li>Reporting and remediation</li>
+                </ol>
+
+                <div class="notice">Always obtain written permission and define the testing scope before performing a security assessment.</div>
+            </div>
+        </div>
+
+        <div class="module-card">
+            <div class="module-number">MODULE 02</div>
+            <h3>Footprinting & Reconnaissance</h3>
+            <p>Learn how security professionals collect information about an authorized target.</p>
+            <button class="btn" onclick="toggleLesson('lesson2', this)">View Module</button>
+
+            <div class="lesson-box" id="lesson2">
+                <h4>What is Reconnaissance?</h4>
+                <p>Reconnaissance is the information-gathering phase of a security assessment. It helps identify the assets and technologies within an approved scope.</p>
+
+                <h4>Types of Reconnaissance</h4>
+                <ul>
+                    <li>Passive: Collecting publicly available information without directly interacting with the target.</li>
+                    <li>Active: Interacting with authorized systems to collect technical information.</li>
+                </ul>
+
+                <h4>Useful Tools</h4>
+                <ul>
+                    <li>WHOIS: Domain registration information.</li>
+                    <li>nslookup: DNS information.</li>
+                    <li>dig: DNS queries.</li>
+                    <li>theHarvester: Public information gathering.</li>
+                </ul>
+
+                <h4>Example DNS Command</h4>
+                <p><code>nslookup example.com</code></p>
+                <p>This command asks DNS for information about the domain. Use domains within your approved testing scope.</p>
+            </div>
+        </div>
+
+        <div class="module-card">
+            <div class="module-number">MODULE 03</div>
+            <h3>Scanning & Enumeration</h3>
+            <p>Understand hosts, ports, network services and how authorized scanning works.</p>
+            <button class="btn" onclick="toggleLesson('lesson3', this)">View Module</button>
+
+            <div class="lesson-box" id="lesson3">
+                <h4>What is Scanning?</h4>
+                <p>Scanning helps identify active hosts, exposed ports and services on systems that are included in an approved assessment.</p>
+
+                <h4>What is a Port?</h4>
+                <p>A port is a logical communication endpoint used by network services.</p>
+
+                <h4>Common Ports</h4>
+                <ul>
+                    <li>22 - SSH</li>
+                    <li>53 - DNS</li>
+                    <li>80 - HTTP</li>
+                    <li>443 - HTTPS</li>
+                    <li>3389 - RDP</li>
+                </ul>
+
+                <h4>Authorized Local Lab</h4>
+                <p>Check your own computer's local network stack:</p>
+                <p><code>nmap 127.0.0.1</code></p>
+                <p>127.0.0.1 is your own computer's loopback address.</p>
+
+                <div class="notice">Only scan systems you own or have explicit permission to test.</div>
+            </div>
+        </div>
+
+        <div class="module-card">
+            <div class="module-number">MODULE 04</div>
+            <h3>Vulnerability Assessment</h3>
+            <p>Learn how to identify, classify and prioritize security weaknesses.</p>
+            <button class="btn" onclick="toggleLesson('lesson4', this)">View Module</button>
+
+            <div class="lesson-box" id="lesson4">
+                <h4>What is a Vulnerability?</h4>
+                <p>A vulnerability is a weakness in software, hardware, configuration or security controls that could affect confidentiality, integrity or availability.</p>
+
+                <h4>Vulnerability Assessment Process</h4>
+                <ul>
+                    <li>Identify assets in scope.</li>
+                    <li>Discover potential weaknesses.</li>
+                    <li>Validate findings safely.</li>
+                    <li>Assess severity and business impact.</li>
+                    <li>Recommend remediation.</li>
+                </ul>
+
+                <h4>Common Tools</h4>
+                <ul>
+                    <li>Nessus</li>
+                    <li>Greenbone / OpenVAS</li>
+                    <li>Nmap</li>
+                </ul>
+
+                <h4>CVSS</h4>
+                <p>Common Vulnerability Scoring System helps communicate the severity of vulnerabilities.</p>
+            </div>
+        </div>
+
+        <div class="module-card">
+            <div class="module-number">MODULE 05</div>
+            <h3>Web Application Security</h3>
+            <p>Understand common web security risks and how developers prevent them.</p>
+            <button class="btn" onclick="toggleLesson('lesson5', this)">View Module</button>
+
+            <div class="lesson-box" id="lesson5">
+                <h4>What is Web Application Security?</h4>
+                <p>It focuses on protecting websites, APIs, user accounts, application data and server-side functionality.</p>
+
+                <h4>Common Security Risks</h4>
+                <ul>
+                    <li>Broken access control</li>
+                    <li>Injection vulnerabilities</li>
+                    <li>Authentication weaknesses</li>
+                    <li>Security misconfiguration</li>
+                    <li>Cross-Site Scripting (XSS)</li>
+                </ul>
+
+                <h4>Useful Learning Tools</h4>
+                <ul>
+                    <li>Burp Suite Community Edition</li>
+                    <li>OWASP ZAP</li>
+                    <li>OWASP Juice Shop (intentionally vulnerable lab)</li>
+                </ul>
+
+                <div class="notice">Practice web security only on your own application or an intentionally vulnerable training lab.</div>
+            </div>
+        </div>
+
+        <div class="module-card">
+            <div class="module-number">MODULE 06</div>
+            <h3>Reporting & Remediation</h3>
+            <p>Learn how to document findings and communicate security risks professionally.</p>
+            <button class="btn" onclick="toggleLesson('lesson6', this)">View Module</button>
+
+            <div class="lesson-box" id="lesson6">
+                <h4>Why is Reporting Important?</h4>
+                <p>A security assessment is incomplete without clear documentation of findings, evidence, risk and recommended fixes.</p>
+
+                <h4>Professional Report Structure</h4>
+                <ul>
+                    <li>Executive Summary</li>
+                    <li>Scope and Methodology</li>
+                    <li>Finding Description</li>
+                    <li>Evidence and Impact</li>
+                    <li>Severity Rating</li>
+                    <li>Remediation Recommendations</li>
+                    <li>Conclusion</li>
+                </ul>
+
+                <h4>Example Finding</h4>
+                <p><strong>Finding:</strong> Outdated software version.</p>
+                <p><strong>Risk:</strong> The software may contain known security weaknesses.</p>
+                <p><strong>Recommendation:</strong> Apply supported security updates and verify the fix.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="labs">
+    <h2 class="section-title">Practical Training Labs</h2>
+
+    <div class="lab-grid">
+        <div class="lab-card">
+            <h3>Lab 01 — DNS Investigation</h3>
+            <p>Use nslookup to inspect DNS records for a domain you own or are authorized to assess.</p>
+            <p><code>nslookup example.com</code></p>
+        </div>
+
+        <div class="lab-card">
+            <h3>Lab 02 — Localhost Scanning</h3>
+            <p>Identify listening services on your own computer using Nmap.</p>
+            <p><code>nmap 127.0.0.1</code></p>
+        </div>
+
+        <div class="lab-card">
+            <h3>Lab 03 — Web Security</h3>
+            <p>Explore security issues in OWASP Juice Shop, an intentionally vulnerable training application.</p>
+        </div>
+
+        <div class="lab-card">
+            <h3>Lab 04 — Security Report</h3>
+            <p>Write a sample vulnerability report with evidence, severity and remediation recommendations.</p>
+        </div>
+    </div>
+
+    <div class="notice">
+        <strong>Lab Safety:</strong> These exercises are for controlled learning environments.
+        Never test public systems, networks or websites without explicit authorization.
+    </div>
+</section>
+
+<section id="quiz">
+    <h2 class="section-title">Knowledge Check</h2>
+
+    <div class="quiz">
+        <h3>Question 1: What is the primary purpose of ethical hacking?</h3>
+
+        <label>
+            <input type="radio" name="answer" value="a">
+            To access systems without permission
+        </label>
+
+        <label>
+            <input type="radio" name="answer" value="b">
+            To identify security weaknesses with authorization
+        </label>
+
+        <label>
+            <input type="radio" name="answer" value="c">
+            To steal confidential information
+        </label>
+
+        <button class="btn" onclick="checkQuiz()">Submit Answer</button>
+
+        <p id="quizResult"></p>
+    </div>
+</section>
+
+<section id="instructor">
+    <h2 class="section-title">Your Instructor</h2>
+    <div class="stat-card">
+        <h2>M Amir</h2>
+        <p>Cybersecurity & Networking Instructor</p>
+        <p>Learn practical cybersecurity concepts through structured lessons and controlled labs.</p>
+    </div>
+</section>
+
+</div>
+
+<footer>
+    © 2026 CyberAcademy | Ethical Hacking Training | Instructor: M Amir
+</footer>
+
+</main>
+</div>
+
+<script>
+function toggleLesson(id, button) {
+    const lesson = document.getElementById(id);
+
+    if (lesson.style.display === "block") {
+        lesson.style.display = "none";
+        button.textContent = "View Module";
+    } else {
+        lesson.style.display = "block";
+        button.textContent = "Close Module";
+    }
+}
+
+function checkQuiz() {
+    const selected = document.querySelector('input[name="answer"]:checked');
+    const result = document.getElementById("quizResult");
+
+    if (!selected) {
+        result.textContent = "Please select an answer first.";
+        result.style.color = "#ffc857";
+        return;
+    }
+
+    if (selected.value === "b") {
+        result.textContent = "Correct! Ethical hacking requires authorization.";
+        result.style.color = "#00e6a0";
+    } else {
+        result.textContent = "Incorrect. Try again!";
+        result.style.color = "#ff7777";
+    }
+}
+</script>
+
+</body>
+</html>

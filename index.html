@@ -4,87 +4,532 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>CyberAcademy | Learn Cybersecurity</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* HOMEPAGE HERO SECTION */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            padding: 65px 8%;
+            min-height: 520px;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .hero-image {
+            flex: 0 0 34%;
+            max-width: 390px;
+        }
+
+        .hero-image img {
+            display: block;
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 16px;
+            border: 2px solid #00e6a0;
+            box-shadow: 0 0 25px rgba(0, 230, 160, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 50px 7%;
+            }
+
+            .hero-image {
+                flex: none;
+                width: 100%;
+                max-width: 340px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
+<!-- NAVIGATION -->
 <header>
     <nav class="navbar">
+
         <h2 class="logo">Cyber<span>Academy</span></h2>
+
         <ul>
             <li><a href="#home">Home</a></li>
             <li><a href="#courses">Courses</a></li>
+            <li><a href="#instructor">Instructor</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="#contact">Contact</a></li>
         </ul>
+
     </nav>
 </header>
 
+
+<!-- HERO SECTION -->
 <section class="hero" id="home">
+
     <div class="hero-content">
+
         <p class="tag">WELCOME TO THE CYBER WORLD</p>
-        <h1>Master the Art of <span>Cybersecurity</span></h1>
-        <p>Learn Networking, Ethical Hacking and Security Operations
-        with practical skills and hands-on training.</p>
+
+        <h1>
+            Master the Art of <span>Cybersecurity</span>
+        </h1>
+
+        <p>
+            Learn Networking, Ethical Hacking and Security Operations
+            with practical skills and hands-on training.
+        </p>
+
         <a href="#courses" class="btn">Explore Courses</a>
+
     </div>
+
+    <!-- YOUR SOC MONITORING PICTURE -->
+    <div class="hero-image">
+
+        <img
+            src="soc-monitoring.png.png"
+            alt="Cybersecurity Monitoring Workstation"
+        >
+
+    </div>
+
 </section>
 
+
+<!-- COURSES SECTION -->
 <section class="courses" id="courses">
+
     <p class="tag">WHAT YOU CAN LEARN</p>
+
     <h2>Our Popular Courses</h2>
 
     <div class="course-container">
+
+        <!-- COMPUTER NETWORKING -->
         <div class="course-card">
+
             <div class="course-icon">🌐</div>
+
             <h3>Computer Networking</h3>
-            <p>Learn IP addressing, routing, switching, DNS and network security.</p>
+
+            <p>
+                Learn IP addressing, routing, switching,
+                DNS and network security.
+            </p>
+
+            <a href="networking.html" class="btn">View Course</a>
+
         </div>
 
-        <div class="course-card">
-    <div class="course-icon">🛡️</div>
-    <h3>SOC Analyst</h3>
-    <p>Learn SIEM, log monitoring, threat detection and incident response.</p>
-    <a href="soc.html" class="btn">View Course</a>
-</div>
 
+        <!-- SOC ANALYST -->
         <div class="course-card">
+
+            <div class="course-icon">🛡️</div>
+
+            <h3>SOC Analyst</h3>
+
+            <p>
+                Learn SIEM, log monitoring, threat detection
+                and incident response.
+            </p>
+
+            <a href="soc.html" class="btn">View Course</a>
+
+        </div>
+
+
+        <!-- ETHICAL HACKING -->
+        <div class="course-card">
+
             <div class="course-icon">💻</div>
+
             <h3>Ethical Hacking</h3>
-            <p>Understand penetration testing and security assessment in legal labs.</p>
+
+            <p>
+                Understand penetration testing and security
+                assessment in legal labs.
+            </p>
+
+            <a href="ethical-hacking.html" class="btn">View Course</a>
+
         </div>
+
     </div>
+
 </section>
+
+
+<!-- LIVE ETHICAL HACKING SIMULATOR -->
+<section class="live-lab" id="live-lab">
+
+    <p class="tag">HANDS-ON CYBERSECURITY TRAINING</p>
+
+    <h2>Live Ethical Hacking Simulator</h2>
+
+    <p class="lab-description">
+        Practice cybersecurity commands in a safe simulated terminal.
+        No login required.
+    </p>
+
+    <div class="terminal">
+
+        <div class="terminal-header">
+
+            <div class="terminal-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <span>CyberAcademy Terminal</span>
+
+            <span class="terminal-status">● ONLINE</span>
+
+        </div>
+
+
+        <div class="terminal-output" id="terminalOutput">
+
+            <p class="terminal-green">
+                Welcome to CyberAcademy Ethical Hacking Lab!
+            </p>
+
+            <p>Educational simulation environment started.</p>
+
+            <p>Type <b>help</b> to see available commands.</p>
+
+            <br>
+
+        </div>
+
+
+        <div class="terminal-input-line">
+
+            <span>student@cyberacademy:~$</span>
+
+            <input
+                type="text"
+                id="terminalInput"
+                placeholder="Type a command..."
+                autocomplete="off"
+            >
+
+            <button onclick="runLabCommand()">RUN</button>
+
+        </div>
+
+    </div>
+
+    <p class="lab-hint">
+        Try: help | whoami | ip addr | nmap 192.168.1.10 | pwd
+    </p>
+
+</section>
+
+
+<!-- GLOBAL CYBER ATTACK MAP -->
+<section class="global-threat-map" id="threat-map">
+
+    <p class="tag">GLOBAL THREAT INTELLIGENCE</p>
+
+    <h2>Live Global Cyber Attack Map</h2>
+
+    <p>
+        Explore global cyber threat activity around the world.
+    </p>
+
+    <div class="threat-map-frame">
+
+        <iframe
+            src="https://cyberattackmap.net/embed.php?autoplay=1"
+            title="Live Global Cyber Attack Map"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+
+    </div>
+
+    <p class="map-credit">
+
+        Live cyber threat map powered by
+
+        <a
+            href="https://cyberattackmap.net/"
+            target="_blank"
+            rel="noopener">
+            CyberAttackMap.net
+        </a>
+
+    </p>
+
+</section>
+
+
+<!-- INSTRUCTOR SECTION -->
 <section class="instructor" id="instructor">
+
     <p class="tag">MEET YOUR INSTRUCTOR</p>
+
     <div class="instructor-content">
-        <img src="./instructor.jpeg" alt="M Amir" width="260">
+
+        <img
+            src="./instructor.jpeg"
+            alt="M Amir"
+            width="260"
+        >
+
         <div>
+
             <h2>M Amir</h2>
+
             <h3>Cybersecurity & Networking Instructor</h3>
-            <p>Learn practical cybersecurity, networking and SOC operations with M Amir.</p>
+
+            <p>
+                Learn practical cybersecurity, networking and SOC operations
+                with M Amir.
+            </p>
+
         </div>
+
     </div>
+
 </section>
 
+
+<!-- ABOUT SECTION -->
 <section class="about" id="about">
+
     <p class="tag">ABOUT US</p>
+
     <h2>Build Your Cybersecurity Future</h2>
-    <p>CyberAcademy is a learning platform focused on practical
-    cybersecurity, networking and digital defense skills.</p>
+
+    <p>
+        CyberAcademy is a learning platform focused on practical
+        cybersecurity, networking and digital defense skills.
+    </p>
+
+
+    <!-- WHATSAPP CONTACT -->
+    <div class="whatsapp-contact">
+
+        <a
+            href="https://wa.me/923315194198"
+            target="_blank"
+            rel="noopener">
+
+            <span class="whatsapp-icon">☏</span>
+
+            <span>
+
+                <strong>Contact on WhatsApp</strong>
+
+                <br>
+
+                0331 5194198
+
+            </span>
+
+        </a>
+
+    </div>
+
 </section>
 
+
+<!-- CONTACT SECTION -->
 <section class="contact" id="contact">
+
     <p class="tag">GET IN TOUCH</p>
+
     <h2>Start Learning Today</h2>
+
     <p>Ready to begin your cybersecurity journey?</p>
-    <a href="mailto:mamirkhattak2@gmail.com" class="btn">Contact Us</a>
+
+    <a
+        href="mailto:mamirkhattak2@gmail.com"
+        class="btn">
+
+        Contact Us
+
+    </a>
+
 </section>
 
+
+<!-- FOOTER -->
 <footer>
+
     <p>© 2026 CyberAcademy. All rights reserved.</p>
+
+    <p>Instructor: M Amir</p>
+
 </footer>
+
+
+<!-- ETHICAL HACKING SIMULATOR JAVASCRIPT -->
+<script>
+
+const terminalOutput = document.getElementById("terminalOutput");
+
+const terminalInput = document.getElementById("terminalInput");
+
+
+function addTerminalLine(text, className = "") {
+
+    const line = document.createElement("p");
+
+    line.textContent = text;
+
+    if (className) {
+        line.className = className;
+    }
+
+    terminalOutput.appendChild(line);
+
+    terminalOutput.scrollTop = terminalOutput.scrollHeight;
+
+}
+
+
+function runLabCommand() {
+
+    const command = terminalInput.value.trim().toLowerCase();
+
+    if (!command) return;
+
+    addTerminalLine(
+        "student@cyberacademy:~$ " + command,
+        "terminal-green"
+    );
+
+    terminalInput.value = "";
+
+
+    const results = {
+
+        "help": [
+
+            "AVAILABLE SIMULATED COMMANDS:",
+
+            "help       - Show commands",
+
+            "whoami     - Show current user",
+
+            "pwd        - Show current directory",
+
+            "ls         - List sample files",
+
+            "ip addr    - Show simulated IP configuration",
+
+            "nmap 192.168.1.10 - Simulate a port scan",
+
+            "clear      - Clear terminal"
+
+        ],
+
+
+        "whoami": [
+            "student"
+        ],
+
+
+        "pwd": [
+            "/home/student"
+        ],
+
+
+        "ls": [
+            "Documents  Downloads  lab-notes.txt"
+        ],
+
+
+        "ip addr": [
+
+            "Simulated network interface: eth0",
+
+            "IP address: 192.168.1.25",
+
+            "Subnet: 255.255.255.0",
+
+            "Gateway: 192.168.1.1"
+
+        ],
+
+
+        "nmap 192.168.1.10": [
+
+            "Starting simulated Nmap scan...",
+
+            "Target: 192.168.1.10 (LAB ONLY)",
+
+            "PORT     STATE    SERVICE",
+
+            "22/tcp   open     ssh",
+
+            "80/tcp   open     http",
+
+            "443/tcp  open     https",
+
+            "Simulated scan completed."
+
+        ]
+
+    };
+
+
+    if (command === "clear") {
+
+        terminalOutput.innerHTML = "";
+
+        return;
+
+    }
+
+
+    if (results[command]) {
+
+        results[command].forEach(line => {
+            addTerminalLine(line);
+        });
+
+    } else {
+
+        addTerminalLine(
+            "Command not found. Type help to see available commands."
+        );
+
+    }
+
+}
+
+
+terminalInput.addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+
+        runLabCommand();
+
+    }
+
+});
+
+</script>
+
 
 </body>
 </html>
