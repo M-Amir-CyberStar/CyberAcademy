@@ -1,184 +1,620 @@
 
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberAcademy | Professional Cybersecurity Training</title>
+<link rel="stylesheet" href="style.css">
 
-    <title>CyberAcademy | Learn Cybersecurity</title>
+<style>
+/* PROFESSIONAL NAVIGATION */
+.navbar {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+    padding:18px 6%;
+    background:#0d192b;
+    border-bottom:1px solid #20394b;
+}
 
-    <link rel="stylesheet" href="style.css">
+.navbar ul {
+    display:flex;
+    align-items:center;
+    gap:22px;
+    list-style:none;
+    flex-wrap:wrap;
+}
 
-    <style>
-        /* HOMEPAGE HERO SECTION */
-        .hero {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 40px;
-            padding: 65px 8%;
-            min-height: 520px;
-        }
+.navbar a {
+    color:#dce5ef;
+    text-decoration:none;
+    font-size:14px;
+    transition:.3s;
+}
 
-        .hero-content {
-            flex: 1;
-            max-width: 600px;
-        }
+.navbar a:hover { color:#00e6a0; }
 
-        .hero-image {
-            flex: 0 0 34%;
-            max-width: 390px;
-        }
+.logo { white-space:nowrap; }
 
-        .hero-image img {
-            display: block;
-            width: 100%;
-            height: 300px;
-            object-fit: cover;
-            object-position: center;
-            border-radius: 16px;
-            border: 2px solid #00e6a0;
-            box-shadow: 0 0 25px rgba(0, 230, 160, 0.2);
-        }
+.nav-actions {
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
 
-        @media (max-width: 768px) {
-            .hero {
-                flex-direction: column;
-                text-align: center;
-                padding: 50px 7%;
-            }
+.nav-btn {
+    padding:9px 16px;
+    border-radius:6px;
+    text-decoration:none;
+    font-weight:bold;
+    font-size:13px;
+    border:1px solid #00e6a0;
+    color:#00e6a0;
+    background:transparent;
+    cursor:pointer;
+}
 
-            .hero-image {
-                flex: none;
-                width: 100%;
-                max-width: 340px;
-            }
-        }
-    </style>
+.nav-btn.primary {
+    background:#00e6a0;
+    color:#06131c;
+}
+
+.nav-btn:hover { opacity:.8; }
+
+/* HERO */
+.hero {
+    min-height:570px;
+    padding:75px 8%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:45px;
+    background:
+        radial-gradient(circle at 80% 35%, #12413e 0%, transparent 38%),
+        linear-gradient(120deg,#08111f,#0d1c2d);
+}
+
+.hero-content { flex:1; max-width:650px; }
+
+.hero h1 {
+    font-size:52px;
+    line-height:1.2;
+    margin-bottom:22px;
+}
+
+.hero-content > p:not(.tag) {
+    color:#b9c5d3;
+    font-size:17px;
+    margin-bottom:28px;
+}
+
+.hero-image {
+    width:38%;
+    max-width:420px;
+}
+
+.hero-image img {
+    width:100%;
+    height:320px;
+    object-fit:cover;
+    border-radius:18px;
+    border:2px solid #00e6a0;
+    box-shadow:0 0 35px #00e6a033;
+}
+
+.hero-buttons {
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+.btn-outline {
+    display:inline-block;
+    padding:12px 24px;
+    border:1px solid #00e6a0;
+    border-radius:6px;
+    color:#00e6a0;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+/* INTRO STRIP */
+.trust-strip {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    padding:28px 8%;
+    background:#0d192b;
+    text-align:center;
+    border-top:1px solid #20394b;
+    border-bottom:1px solid #20394b;
+}
+
+.trust-item strong {
+    display:block;
+    color:#00e6a0;
+    font-size:22px;
+}
+
+.trust-item span {
+    color:#aab8c8;
+    font-size:13px;
+}
+
+/* COURSES */
+.courses {
+    padding:80px 8%;
+    text-align:center;
+}
+
+.section-subtitle {
+    color:#aab8c8;
+    max-width:650px;
+    margin:0 auto 35px;
+}
+
+.course-container {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:24px;
+}
+
+.course-card {
+    background:linear-gradient(145deg,#14253a,#0e1a2b);
+    border:1px solid #263c50;
+    border-radius:14px;
+    padding:30px 24px;
+    text-align:left;
+    transition:.3s;
+}
+
+.course-card:hover {
+    transform:translateY(-7px);
+    border-color:#00e6a0;
+    box-shadow:0 12px 30px #0005;
+}
+
+.course-icon { font-size:42px; margin-bottom:18px; }
+
+.course-card h3 {
+    color:#00e6a0;
+    margin-bottom:12px;
+    font-size:21px;
+}
+
+.course-card p {
+    color:#b9c5d3;
+    min-height:75px;
+    margin-bottom:22px;
+}
+
+.course-card .btn { text-align:center; }
+
+/* STUDENT OVERVIEW */
+.student-overview {
+    display:none;
+    padding:55px 8%;
+    background:#0d192b;
+    text-align:center;
+}
+
+.student-overview h2 { margin-bottom:25px; }
+
+.progress-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.progress-card {
+    background:#14253a;
+    border:1px solid #263c50;
+    border-radius:12px;
+    padding:22px;
+}
+
+.progress-card h3 {
+    color:#00e6a0;
+    margin-bottom:8px;
+}
+
+.progress-card strong {
+    font-size:26px;
+}
+
+.progress-track {
+    background:#293d50;
+    height:9px;
+    border-radius:20px;
+    overflow:hidden;
+    margin-top:13px;
+}
+
+.progress-fill {
+    height:100%;
+    background:#00e6a0;
+    width:0%;
+    transition:width .4s;
+}
+
+.student-welcome {
+    color:#aab8c8;
+    margin-bottom:22px;
+}
+
+/* GENERAL SECTIONS */
+.live-lab,.global-threat-map,.instructor,.about,.contact {
+    padding:80px 8%;
+    text-align:center;
+}
+
+.live-lab { background:#0a1624; }
+
+.lab-description,.global-threat-map > p:not(.tag) {
+    color:#b9c5d3;
+    margin-bottom:25px;
+}
+
+/* TERMINAL */
+.terminal {
+    max-width:950px;
+    margin:30px auto;
+    background:#050b12;
+    border:1px solid #00e6a0;
+    border-radius:12px;
+    overflow:hidden;
+    text-align:left;
+    box-shadow:0 0 25px #00e6a022;
+}
+
+.terminal-header {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:15px 20px;
+    background:#142334;
+    color:white;
+}
+
+.terminal-dots { display:flex; gap:6px; }
+
+.terminal-dots span {
+    width:11px;
+    height:11px;
+    border-radius:50%;
+    background:#ff5f57;
+}
+
+.terminal-dots span:nth-child(2) { background:#febc2e; }
+.terminal-dots span:nth-child(3) { background:#28c840; }
+
+.terminal-status {
+    margin-left:auto;
+    color:#00e6a0;
+    font-size:12px;
+}
+
+.terminal-output {
+    height:260px;
+    overflow-y:auto;
+    padding:22px;
+    color:#c5d5e5;
+    font-family:Consolas,monospace;
+    font-size:14px;
+    line-height:1.8;
+}
+
+.terminal-green { color:#00e6a0 !important; }
+
+.terminal-input-line {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:15px;
+    background:#0c1725;
+    border-top:1px solid #263c4e;
+}
+
+.terminal-input-line span {
+    color:#00e6a0;
+    font-family:Consolas,monospace;
+    font-size:13px;
+}
+
+.terminal-input-line input {
+    flex:1;
+    min-width:0;
+    background:#050b12;
+    color:#00e6a0;
+    border:1px solid #263c4e;
+    border-radius:5px;
+    padding:11px;
+    outline:none;
+}
+
+.terminal-input-line button {
+    padding:11px 18px;
+    background:#00e6a0;
+    color:#06131c;
+    border:none;
+    border-radius:5px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.lab-hint { color:#9baabd; font-size:13px; }
+
+/* THREAT MAP */
+.threat-map-frame {
+    width:100%;
+    max-width:1200px;
+    margin:25px auto;
+    overflow:hidden;
+    border:1px solid #00e6a0;
+    border-radius:12px;
+}
+
+.threat-map-frame iframe {
+    display:block;
+    width:100%;
+    height:auto;
+    aspect-ratio:1200 / 630;
+    border:0;
+}
+
+.map-credit { color:#aab8c8; font-size:13px; }
+.map-credit a { color:#00e6a0; }
+
+/* INSTRUCTOR */
+.instructor { background:#0d192b; }
+
+.instructor-content {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:40px;
+    max-width:850px;
+    margin:30px auto 0;
+    text-align:left;
+}
+
+.instructor-content img {
+    width:250px;
+    height:290px;
+    object-fit:cover;
+    object-position:center top;
+    border:2px solid #00e6a0;
+    border-radius:15px;
+}
+
+.instructor-content h2 { font-size:34px; }
+.instructor-content h3 { color:#00e6a0; margin:10px 0; }
+.instructor-content p { color:#b9c5d3; }
+
+/* ABOUT AND CONTACT */
+.about { background:#08111f; }
+.about > p:not(.tag) {
+    max-width:700px;
+    margin:15px auto;
+    color:#b9c5d3;
+}
+
+.contact { background:#0d192b; }
+
+.whatsapp-contact { margin-top:25px; }
+
+.whatsapp-contact a {
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    padding:14px 22px;
+    background:#102c2a;
+    border:1px solid #25D366;
+    border-radius:10px;
+    color:white;
+    text-decoration:none;
+}
+
+.whatsapp-contact strong { color:#25D366; }
+
+footer {
+    background:#050c16;
+    color:#9baabd;
+    text-align:center;
+    padding:25px;
+    border-top:1px solid #20394b;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px) {
+    .course-container { grid-template-columns:repeat(2,1fr); }
+    .hero h1 { font-size:42px; }
+}
+
+@media(max-width:650px) {
+    .navbar { justify-content:center; }
+    .navbar ul { justify-content:center; gap:13px; }
+    .nav-actions { justify-content:center; }
+    .hero {
+        flex-direction:column;
+        text-align:center;
+        padding:50px 7%;
+    }
+    .hero h1 { font-size:35px; }
+    .hero-image { width:100%; max-width:340px; }
+    .hero-buttons { justify-content:center; }
+    .course-container,.progress-grid { grid-template-columns:1fr; }
+    .trust-strip { grid-template-columns:1fr; }
+    .instructor-content {
+        flex-direction:column;
+        text-align:center;
+    }
+    .terminal-input-line { flex-wrap:wrap; }
+    .terminal-input-line input { width:100%; }
+}
+</style>
 </head>
 
 <body>
 
 <!-- NAVIGATION -->
 <header>
-    <nav class="navbar">
+<nav class="navbar">
 
-        <h2 class="logo">Cyber<span>Academy</span></h2>
+    <h2 class="logo">Cyber<span>Academy</span></h2>
 
-        <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#courses">Courses</a></li>
-            <li><a href="#instructor">Instructor</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#live-lab">Practice Lab</a></li>
+        <li><a href="#instructor">Instructor</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
 
-    </nav>
+    <div class="nav-actions">
+        <a href="login.html" class="nav-btn" id="loginLink">Login</a>
+        <a href="dashboard.html" class="nav-btn primary" id="dashboardLink" style="display:none;">Dashboard</a>
+        <button class="nav-btn primary" id="siteLogout" style="display:none;">Logout</button>
+    </div>
+
+</nav>
 </header>
 
-
-<!-- HERO SECTION -->
+<!-- HERO -->
 <section class="hero" id="home">
 
     <div class="hero-content">
-
         <p class="tag">WELCOME TO THE CYBER WORLD</p>
 
-        <h1>
-            Master the Art of <span>Cybersecurity</span>
-        </h1>
+        <h1>Master the Art of <span>Cybersecurity</span></h1>
 
         <p>
-            Learn Networking, Ethical Hacking and Security Operations
-            with practical skills and hands-on training.
+            Build real-world skills in Computer Networking,
+            Ethical Hacking and Security Operations.
+            Learn through structured lessons and practical exercises.
         </p>
 
-        <a href="#courses" class="btn">Explore Courses</a>
-
+        <div class="hero-buttons">
+            <a href="#courses" class="btn">Explore Courses →</a>
+            <a href="login.html" class="btn-outline" id="heroLogin">Student Login</a>
+        </div>
     </div>
 
-    <!-- YOUR SOC MONITORING PICTURE -->
     <div class="hero-image">
+        <img src="soc-monitoring.png.png"
+             alt="Cybersecurity Monitoring Workstation">
+    </div>
 
-        <img
-            src="soc-monitoring.png.png"
-            alt="Cybersecurity Monitoring Workstation"
-        >
+</section>
+
+<!-- TRUST STRIP -->
+<section class="trust-strip">
+    <div class="trust-item">
+        <strong>03</strong>
+        <span>Professional Courses</span>
+    </div>
+    <div class="trust-item">
+        <strong>Hands-on</strong>
+        <span>Practical Learning</span>
+    </div>
+    <div class="trust-item">
+        <strong>100%</strong>
+        <span>Learning Focused</span>
+    </div>
+</section>
+
+<!-- STUDENT PROGRESS -->
+<section class="student-overview" id="studentOverview">
+
+    <p class="tag">YOUR LEARNING JOURNEY</p>
+    <h2>Welcome Back, <span id="homeStudentName">Student</span>!</h2>
+    <p class="student-welcome">Your course progress at a glance.</p>
+
+    <div class="progress-grid">
+
+        <div class="progress-card">
+            <h3>Computer Networking</h3>
+            <strong id="networkProgress">0%</strong>
+            <div class="progress-track">
+                <div class="progress-fill" id="networkFill"></div>
+            </div>
+        </div>
+
+        <div class="progress-card">
+            <h3>SOC Analyst</h3>
+            <strong id="socProgress">0%</strong>
+            <div class="progress-track">
+                <div class="progress-fill" id="socFill"></div>
+            </div>
+        </div>
+
+        <div class="progress-card">
+            <h3>Ethical Hacking</h3>
+            <strong id="ethicalProgress">0%</strong>
+            <div class="progress-track">
+                <div class="progress-fill" id="ethicalFill"></div>
+            </div>
+        </div>
 
     </div>
 
 </section>
 
-
-<!-- COURSES SECTION -->
+<!-- COURSES -->
 <section class="courses" id="courses">
 
     <p class="tag">WHAT YOU CAN LEARN</p>
-
-    <h2>Our Popular Courses</h2>
+    <h2>Explore Our Courses</h2>
+    <p class="section-subtitle">
+        Develop practical cybersecurity skills through structured
+        learning paths designed for aspiring IT and security professionals.
+    </p>
 
     <div class="course-container">
 
-        <!-- COMPUTER NETWORKING -->
         <div class="course-card">
-
             <div class="course-icon">🌐</div>
-
             <h3>Computer Networking</h3>
-
             <p>
-                Learn IP addressing, routing, switching,
-                DNS and network security.
+                Learn IP addressing, subnetting, OSI model,
+                routing, switching, DNS and network security.
             </p>
-
-            <a href="networking.html" class="btn">View Course</a>
-
+            <a href="networking.html" class="btn">Explore Course →</a>
         </div>
 
-
-        <!-- SOC ANALYST -->
         <div class="course-card">
-
             <div class="course-icon">🛡️</div>
-
             <h3>SOC Analyst</h3>
-
             <p>
-                Learn SIEM, log monitoring, threat detection
-                and incident response.
+                Learn SIEM technologies, log monitoring,
+                threat detection and incident response.
             </p>
-
-            <a href="soc.html" class="btn">View Course</a>
-
+            <a href="soc.html" class="btn">Explore Course →</a>
         </div>
 
-
-        <!-- ETHICAL HACKING -->
         <div class="course-card">
-
             <div class="course-icon">💻</div>
-
             <h3>Ethical Hacking</h3>
-
             <p>
-                Understand penetration testing and security
-                assessment in legal labs.
+                Understand reconnaissance, vulnerability assessment
+                and penetration testing in authorized labs.
             </p>
-
-            <a href="ethical-hacking.html" class="btn">View Course</a>
-
+            <a href="ethical-hacking.html" class="btn">Explore Course →</a>
         </div>
 
     </div>
 
 </section>
 
-
-<!-- LIVE ETHICAL HACKING SIMULATOR -->
+<!-- ETHICAL HACKING SIMULATOR -->
 <section class="live-lab" id="live-lab">
 
     <p class="tag">HANDS-ON CYBERSECURITY TRAINING</p>
-
     <h2>Live Ethical Hacking Simulator</h2>
 
     <p class="lab-description">
@@ -189,48 +625,25 @@
     <div class="terminal">
 
         <div class="terminal-header">
-
             <div class="terminal-dots">
-                <span></span>
-                <span></span>
-                <span></span>
+                <span></span><span></span><span></span>
             </div>
-
             <span>CyberAcademy Terminal</span>
-
             <span class="terminal-status">● ONLINE</span>
-
         </div>
-
 
         <div class="terminal-output" id="terminalOutput">
-
-            <p class="terminal-green">
-                Welcome to CyberAcademy Ethical Hacking Lab!
-            </p>
-
+            <p class="terminal-green">Welcome to CyberAcademy Ethical Hacking Lab!</p>
             <p>Educational simulation environment started.</p>
-
             <p>Type <b>help</b> to see available commands.</p>
-
             <br>
-
         </div>
 
-
         <div class="terminal-input-line">
-
             <span>student@cyberacademy:~$</span>
-
-            <input
-                type="text"
-                id="terminalInput"
-                placeholder="Type a command..."
-                autocomplete="off"
-            >
-
-            <button onclick="runLabCommand()">RUN</button>
-
+            <input type="text" id="terminalInput"
+                   placeholder="Type a command..." autocomplete="off">
+            <button id="runTerminal">RUN</button>
         </div>
 
     </div>
@@ -241,295 +654,251 @@
 
 </section>
 
-
-<!-- GLOBAL CYBER ATTACK MAP -->
+<!-- GLOBAL THREAT MAP -->
 <section class="global-threat-map" id="threat-map">
 
     <p class="tag">GLOBAL THREAT INTELLIGENCE</p>
+    <h2>Global Cyber Attack Map</h2>
 
-    <h2>Live Global Cyber Attack Map</h2>
-
-    <p>
-        Explore global cyber threat activity around the world.
-    </p>
+    <p>Explore global cyber threat activity around the world.</p>
 
     <div class="threat-map-frame">
-
         <iframe
             src="https://cyberattackmap.net/embed.php?autoplay=1"
-            title="Live Global Cyber Attack Map"
+            title="Global Cyber Attack Map"
             loading="lazy"
             referrerpolicy="no-referrer-when-downgrade">
         </iframe>
-
     </div>
 
     <p class="map-credit">
-
-        Live cyber threat map powered by
-
-        <a
-            href="https://cyberattackmap.net/"
-            target="_blank"
-            rel="noopener">
-            CyberAttackMap.net
-        </a>
-
+        Threat map powered by
+        <a href="https://cyberattackmap.net/"
+           target="_blank" rel="noopener">CyberAttackMap.net</a>
     </p>
 
 </section>
 
-
-<!-- INSTRUCTOR SECTION -->
+<!-- INSTRUCTOR -->
 <section class="instructor" id="instructor">
 
     <p class="tag">MEET YOUR INSTRUCTOR</p>
 
     <div class="instructor-content">
 
-        <img
-            src="./instructor.jpeg"
-            alt="M Amir"
-            width="260"
-        >
+        <img src="instructor.jpeg" alt="M Amir">
 
         <div>
-
             <h2>M Amir</h2>
-
             <h3>Cybersecurity & Networking Instructor</h3>
-
             <p>
-                Learn practical cybersecurity, networking and SOC operations
-                with M Amir.
+                Learn practical cybersecurity, computer networking
+                and SOC operations through structured training.
             </p>
-
         </div>
 
     </div>
 
 </section>
 
-
-<!-- ABOUT SECTION -->
+<!-- ABOUT -->
 <section class="about" id="about">
 
-    <p class="tag">ABOUT US</p>
-
+    <p class="tag">ABOUT CYBERACADEMY</p>
     <h2>Build Your Cybersecurity Future</h2>
 
     <p>
         CyberAcademy is a learning platform focused on practical
-        cybersecurity, networking and digital defense skills.
+        cybersecurity, computer networking and digital defense skills.
+        Our goal is to help students develop knowledge through
+        structured lessons and hands-on learning.
     </p>
 
-
-    <!-- WHATSAPP CONTACT -->
     <div class="whatsapp-contact">
-
-        <a
-            href="https://wa.me/923315194198"
-            target="_blank"
-            rel="noopener">
-
-            <span class="whatsapp-icon">☏</span>
-
+        <a href="https://wa.me/923315194198"
+           target="_blank" rel="noopener">
+            <span style="font-size:30px;">☏</span>
             <span>
-
                 <strong>Contact on WhatsApp</strong>
-
-                <br>
-
-                0331 5194198
-
+                <br>0331 5194198
             </span>
-
         </a>
-
     </div>
 
 </section>
 
-
-<!-- CONTACT SECTION -->
+<!-- CONTACT -->
 <section class="contact" id="contact">
 
     <p class="tag">GET IN TOUCH</p>
-
     <h2>Start Learning Today</h2>
+    <p style="color:#b9c5d3;margin-bottom:25px;">
+        Ready to begin your cybersecurity journey?
+    </p>
 
-    <p>Ready to begin your cybersecurity journey?</p>
-
-    <a
-        href="mailto:mamirkhattak2@gmail.com"
-        class="btn">
-
+    <a href="mailto:mamirkhattak2@gmail.com" class="btn">
         Contact Us
-
     </a>
 
 </section>
 
-
 <!-- FOOTER -->
 <footer>
-
     <p>© 2026 CyberAcademy. All rights reserved.</p>
-
     <p>Instructor: M Amir</p>
-
 </footer>
 
-
-<!-- ETHICAL HACKING SIMULATOR JAVASCRIPT -->
+<!-- TERMINAL JAVASCRIPT -->
 <script>
-
 const terminalOutput = document.getElementById("terminalOutput");
-
 const terminalInput = document.getElementById("terminalInput");
 
-
 function addTerminalLine(text, className = "") {
-
     const line = document.createElement("p");
-
     line.textContent = text;
-
-    if (className) {
-        line.className = className;
-    }
-
+    if (className) line.className = className;
     terminalOutput.appendChild(line);
-
     terminalOutput.scrollTop = terminalOutput.scrollHeight;
-
 }
-
 
 function runLabCommand() {
-
     const command = terminalInput.value.trim().toLowerCase();
-
     if (!command) return;
 
-    addTerminalLine(
-        "student@cyberacademy:~$ " + command,
-        "terminal-green"
-    );
-
+    addTerminalLine("student@cyberacademy:~$ " + command, "terminal-green");
     terminalInput.value = "";
 
-
     const results = {
-
         "help": [
-
             "AVAILABLE SIMULATED COMMANDS:",
-
-            "help       - Show commands",
-
-            "whoami     - Show current user",
-
-            "pwd        - Show current directory",
-
-            "ls         - List sample files",
-
-            "ip addr    - Show simulated IP configuration",
-
+            "help - Show commands",
+            "whoami - Show current user",
+            "pwd - Show current directory",
+            "ls - List sample files",
+            "ip addr - Show simulated IP configuration",
             "nmap 192.168.1.10 - Simulate a port scan",
-
-            "clear      - Clear terminal"
-
+            "clear - Clear terminal"
         ],
-
-
-        "whoami": [
-            "student"
-        ],
-
-
-        "pwd": [
-            "/home/student"
-        ],
-
-
-        "ls": [
-            "Documents  Downloads  lab-notes.txt"
-        ],
-
-
+        "whoami": ["student"],
+        "pwd": ["/home/student"],
+        "ls": ["Documents  Downloads  lab-notes.txt"],
         "ip addr": [
-
             "Simulated network interface: eth0",
-
             "IP address: 192.168.1.25",
-
             "Subnet: 255.255.255.0",
-
             "Gateway: 192.168.1.1"
-
         ],
-
-
         "nmap 192.168.1.10": [
-
             "Starting simulated Nmap scan...",
-
             "Target: 192.168.1.10 (LAB ONLY)",
-
             "PORT     STATE    SERVICE",
-
             "22/tcp   open     ssh",
-
             "80/tcp   open     http",
-
             "443/tcp  open     https",
-
             "Simulated scan completed."
-
         ]
-
     };
 
-
     if (command === "clear") {
-
         terminalOutput.innerHTML = "";
-
         return;
-
     }
-
 
     if (results[command]) {
-
-        results[command].forEach(line => {
-            addTerminalLine(line);
-        });
-
+        results[command].forEach(line => addTerminalLine(line));
     } else {
-
-        addTerminalLine(
-            "Command not found. Type help to see available commands."
-        );
-
+        addTerminalLine("Command not found. Type help to see available commands.");
     }
-
 }
 
+document.getElementById("runTerminal").addEventListener("click", runLabCommand);
 
 terminalInput.addEventListener("keydown", function(event) {
-
-    if (event.key === "Enter") {
-
-        runLabCommand();
-
-    }
-
+    if (event.key === "Enter") runLabCommand();
 });
-
 </script>
 
+<!-- SUPABASE AUTHENTICATION AND PROGRESS -->
+<script type="module">
+import { supabase } from './supabase-config.js';
+
+const loginLink = document.getElementById('loginLink');
+const dashboardLink = document.getElementById('dashboardLink');
+const logoutButton = document.getElementById('siteLogout');
+const studentOverview = document.getElementById('studentOverview');
+const heroLogin = document.getElementById('heroLogin');
+
+try {
+    const { data, error } = await supabase.auth.getSession();
+
+    if (error) throw error;
+
+    const user = data.session?.user;
+
+    if (user) {
+        loginLink.style.display = 'none';
+        dashboardLink.style.display = 'inline-block';
+        logoutButton.style.display = 'inline-block';
+        heroLogin.style.display = 'none';
+
+        studentOverview.style.display = 'block';
+
+        const studentName =
+            user.user_metadata?.full_name ||
+            user.email?.split('@')[0] ||
+            'Student';
+
+        document.getElementById('homeStudentName').textContent = studentName;
+
+        const { data: records, error: progressError } = await supabase
+            .from('course_progress')
+            .select('course_name, completed_modules')
+            .eq('user_id', user.id);
+
+        if (progressError) throw progressError;
+
+        const progressMap = {
+            networking: ['networkProgress', 'networkFill'],
+            soc: ['socProgress', 'socFill'],
+            'ethical-hacking': ['ethicalProgress', 'ethicalFill']
+        };
+
+        (records || []).forEach(record => {
+            const ids = progressMap[record.course_name];
+            if (!ids) return;
+
+            const completed = Array.isArray(record.completed_modules)
+                ? record.completed_modules.length
+                : 0;
+
+            const percent = Math.min(100, Math.round((completed / 6) * 100));
+
+            document.getElementById(ids[0]).textContent = percent + '%';
+            document.getElementById(ids[1]).style.width = percent + '%';
+        });
+    }
+
+    logoutButton.addEventListener('click', async () => {
+        logoutButton.disabled = true;
+        logoutButton.textContent = 'Logging out...';
+
+        const { error: logoutError } = await supabase.auth.signOut();
+
+        if (logoutError) {
+            alert('Logout failed: ' + logoutError.message);
+            logoutButton.disabled = false;
+            logoutButton.textContent = 'Logout';
+            return;
+        }
+
+        window.location.href = './login.html';
+    });
+
+} catch (error) {
+    console.error('CyberAcademy authentication error:', error.message);
+}
+</script>
 
 </body>
 </html>
+```
