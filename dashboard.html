@@ -1,0 +1,425 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberAcademy | Student Dashboard</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #08111f;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #111e30;
+    border-bottom: 1px solid #26384c;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.logo {
+    color: #00e6a0;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logout {
+    background: #26384c;
+    color: white;
+    border: 1px solid #40546b;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 35px auto;
+}
+
+.welcome {
+    background: linear-gradient(120deg, #102c3a, #14233a);
+    border: 1px solid #00e6a044;
+    border-radius: 14px;
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+.welcome h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.welcome h1 span {
+    color: #00e6a0;
+}
+
+.welcome p {
+    color: #aab8c8;
+    line-height: 1.6;
+}
+
+.section-title {
+    margin: 30px 0 18px;
+    font-size: 23px;
+}
+
+.overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 18px;
+}
+
+.stat {
+    background: #111e30;
+    border: 1px solid #26384c;
+    border-radius: 12px;
+    padding: 23px;
+}
+
+.stat h2 {
+    color: #00e6a0;
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.stat p {
+    color: #aab8c8;
+}
+
+.courses {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.course {
+    background: #111e30;
+    border: 1px solid #26384c;
+    border-radius: 12px;
+    padding: 24px;
+    transition: 0.2s;
+}
+
+.course:hover {
+    border-color: #00e6a0;
+    transform: translateY(-3px);
+}
+
+.course-icon {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.course h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.course p {
+    color: #aab8c8;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin: 22px 0 10px;
+    font-size: 13px;
+    color: #c6d2df;
+}
+
+.progress-track {
+    height: 9px;
+    background: #26384c;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #00e6a0;
+    border-radius: 20px;
+    transition: width 0.5s;
+}
+
+.course-button {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background: #00e6a0;
+    color: #06131c;
+    padding: 12px;
+    border-radius: 6px;
+    font-weight: bold;
+    margin-top: 22px;
+}
+
+#message {
+    color: #aab8c8;
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #738398;
+    border-top: 1px solid #26384c;
+    margin-top: 50px;
+}
+
+@media(max-width: 600px) {
+    .welcome h1 {
+        font-size: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">CyberAcademy</div>
+    <button class="logout" id="logout">Logout</button>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <h1>Welcome Back, <span id="studentName">Student</span>!</h1>
+        <p>Your cybersecurity learning journey continues here.
+        Track your courses and monitor your learning progress.</p>
+        <p id="studentEmail" style="margin-top:12px;"></p>
+    </section>
+
+    <h2 class="section-title">Learning Overview</h2>
+
+    <section class="overview">
+
+        <div class="stat">
+            <h2>3</h2>
+            <p>Enrolled Courses</p>
+        </div>
+
+        <div class="stat">
+            <h2 id="completedTotal">0</h2>
+            <p>Completed Modules</p>
+        </div>
+
+        <div class="stat">
+            <h2 id="overallProgress">0%</h2>
+            <p>Overall Progress</p>
+        </div>
+
+    </section>
+
+    <h2 class="section-title">My Courses</h2>
+
+    <section class="courses">
+
+        <article class="course">
+            <div class="course-icon">🌐</div>
+            <h3>Computer Networking</h3>
+            <p>Learn networking fundamentals, IP addressing,
+            subnetting, protocols and routing.</p>
+
+            <div class="progress-info">
+                <span id="networkCount">0 / 6 Modules</span>
+                <span id="networkPercent">0%</span>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="networkBar"></div>
+            </div>
+
+            <a href="networking.html" class="course-button">
+                Continue Learning
+            </a>
+        </article>
+
+        <article class="course">
+            <div class="course-icon">🛡️</div>
+            <h3>SOC Analyst</h3>
+            <p>Explore security monitoring, SIEM,
+            threat detection and incident response.</p>
+
+            <div class="progress-info">
+                <span id="socCount">0 / 6 Modules</span>
+                <span id="socPercent">0%</span>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="socBar"></div>
+            </div>
+
+            <a href="soc.html" class="course-button">
+                Continue Learning
+            </a>
+        </article>
+
+        <article class="course">
+            <div class="course-icon">💻</div>
+            <h3>Ethical Hacking</h3>
+            <p>Study reconnaissance, scanning,
+            vulnerability assessment and web security.</p>
+
+            <div class="progress-info">
+                <span id="ethicalCount">0 / 6 Modules</span>
+                <span id="ethicalPercent">0%</span>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="ethicalBar"></div>
+            </div>
+
+            <a href="ethical-hacking.html" class="course-button">
+                Continue Learning
+            </a>
+        </article>
+
+    </section>
+
+    <p id="message">Loading your learning progress...</p>
+
+</main>
+
+<footer>
+    © 2026 CyberAcademy | Learn. Practice. Secure.
+</footer>
+
+<script type="module">
+
+import { supabase } from './supabase-config.js';
+
+const message = document.getElementById('message');
+
+const courses = {
+    networking: {
+        count: 'networkCount',
+        percent: 'networkPercent',
+        bar: 'networkBar',
+        total: 6
+    },
+    soc: {
+        count: 'socCount',
+        percent: 'socPercent',
+        bar: 'socBar',
+        total: 6
+    },
+    'ethical-hacking': {
+        count: 'ethicalCount',
+        percent: 'ethicalPercent',
+        bar: 'ethicalBar',
+        total: 6
+    }
+};
+
+async function loadDashboard() {
+
+    const { data: sessionData, error: sessionError } =
+        await supabase.auth.getSession();
+
+    if (sessionError || !sessionData.session) {
+        window.location.href = './login.html';
+        return;
+    }
+
+    const user = sessionData.session.user;
+
+    document.getElementById('studentName').textContent =
+        user.user_metadata.full_name || 'Student';
+
+    document.getElementById('studentEmail').textContent =
+        user.email || '';
+
+    const { data, error } = await supabase
+        .from('course_progress')
+        .select('course_name, completed_modules')
+        .eq('user_id', user.id);
+
+    if (error) {
+        message.textContent =
+            'Unable to load progress: ' + error.message;
+        return;
+    }
+
+    let totalCompleted = 0;
+    let totalModules = 0;
+
+    Object.keys(courses).forEach(courseName => {
+
+        const settings = courses[courseName];
+
+        const record = data.find(
+            item => item.course_name === courseName
+        );
+
+        const completed = record &&
+            Array.isArray(record.completed_modules)
+            ? record.completed_modules.length
+            : 0;
+
+        const percentage = Math.min(
+            100,
+            Math.round((completed / settings.total) * 100)
+        );
+
+        document.getElementById(settings.count).textContent =
+            completed + ' / ' + settings.total + ' Modules';
+
+        document.getElementById(settings.percent).textContent =
+            percentage + '%';
+
+        document.getElementById(settings.bar).style.width =
+            percentage + '%';
+
+        totalCompleted += completed;
+        totalModules += settings.total;
+
+    });
+
+    document.getElementById('completedTotal').textContent =
+        totalCompleted;
+
+    document.getElementById('overallProgress').textContent =
+        Math.round((totalCompleted / totalModules) * 100) + '%';
+
+    message.textContent =
+        'Your progress is securely loaded from your student account.';
+}
+
+document.getElementById('logout').addEventListener('click', async () => {
+
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+        message.textContent = 'Logout failed: ' + error.message;
+        return;
+    }
+
+    window.location.href = './login.html';
+});
+
+loadDashboard();
+
+</script>
+
+</body>
+</html>

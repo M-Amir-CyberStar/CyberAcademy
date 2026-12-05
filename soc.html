@@ -1100,7 +1100,145 @@ function checkNetworkQuiz() {
         result.style.color = "#ff7777";
     }
 }
+.completion-box {
+    margin-top: 22px;
+    padding: 15px;
+    background: #102c29;
+    border: 1px solid #00a77b;
+    border-radius: 9px;
+}
 
+.complete-module-btn {
+    background: #00e6a0;
+    color: #06131c;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.complete-module-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.module-status {
+    color: #00e6a0;
+    margin-top: 10px;
+    font-size: 14px;
+}
+</script>
+<script type="module">
+import { supabase } from './supabase-config.js';
+window.toggleLesson = function(id) {
+    document.getElementById(id).classList.toggle("show");
+};
+
+const { data: sessionData, error: sessionError } =
+    await supabase.auth.getSession();
+
+const user = sessionData?.session?.user;
+
+if (sessionError || !user) {
+    window.location.href = './login.html';
+} else {
+    const lessons = document.querySelectorAll('.lesson[id^="l"]');
+
+    const { data: record, error: loadError } = await supabase
+        .from('course_progress')
+        .select('completed_modules')
+        .eq('user_id', user.id)
+        .eq('course_name', 'soc')
+        .maybeSingle();
+
+    if (loadError) {
+        alert('Progress load error: ' + loadError.message);
+    } else {
+        let completedModules = Array.isArray(record?.completed_modules)
+            ? record.completed_modules
+            : [];
+
+        function updateProgress() {
+            const count = completedModules.length;
+            const percent = Math.round((count / lessons.length) * 100);
+
+            document.getElementById('progressText').textContent =
+                percent + '%';
+
+            document.getElementById('progressFill').style.width =
+                percent + '%';
+
+            document.getElementById('progressDetail').textContent =
+                count + ' of ' + lessons.length + ' modules completed';
+        }
+
+        lessons.forEach((lesson) => {
+            const moduleNumber = Number(lesson.id.replace('l', ''));
+
+            const box = document.createElement('div');
+            box.className = 'completion-box';
+
+            const button = document.createElement('button');
+            button.className = 'complete-module-btn';
+
+            const status = document.createElement('div');
+            status.className = 'module-status';
+
+            function renderStatus() {
+                const done = completedModules.includes(moduleNumber);
+
+                button.textContent = done
+                    ? '✓ Module Completed'
+                    : 'Mark Module Complete';
+
+                button.disabled = done;
+
+                status.textContent = done
+                    ? 'Completed — saved to your account'
+                    : 'Complete this module when you finish studying.';
+            }
+
+            button.addEventListener('click', async () => {
+                button.disabled = true;
+                button.textContent = 'Saving...';
+
+                const nextModules = [...new Set([
+                    ...completedModules,
+                    moduleNumber
+                ])].sort((a, b) => a - b);
+
+                const { error } = await supabase
+                    .from('course_progress')
+                    .upsert({
+                        user_id: user.id,
+                        course_name: 'soc',
+                        completed_modules: nextModules,
+                        updated_at: new Date().toISOString()
+                    }, {
+                        onConflict: 'user_id,course_name'
+                    });
+
+                if (error) {
+                    alert('Could not save progress: ' + error.message);
+                    renderStatus();
+                } else {
+                    completedModules = nextModules;
+                    renderStatus();
+                    updateProgress();
+                }
+            });
+
+            box.appendChild(button);
+            box.appendChild(status);
+            lesson.appendChild(box);
+
+            renderStatus();
+        });
+
+        updateProgress();
+    }
+}
 </script>
 
 </body>

@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberAcademy | Student Portal</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #08111f;
+    color: white;
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 430px;
+    background: #111e30;
+    padding: 32px;
+    border: 1px solid #00e6a0;
+    border-radius: 14px;
+    box-shadow: 0 0 25px #00e6a022;
+}
+
+h1 {
+    color: #00e6a0;
+    text-align: center;
+}
+
+.subtitle {
+    text-align: center;
+    color: #aab8c8;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin: 9px 0;
+    border: 1px solid #34465a;
+    border-radius: 6px;
+    background: #08111f;
+    color: white;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 12px;
+    border: 0;
+    border-radius: 6px;
+    background: #00e6a0;
+    color: #06131c;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button.secondary {
+    background: #26384c;
+    color: white;
+}
+
+.forgot {
+    display: block;
+    text-align: right;
+    color: #00e6a0;
+    margin-top: 10px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#message {
+    margin-top: 18px;
+    text-align: center;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>CyberAcademy</h1>
+    <p class="subtitle">Student Learning Portal</p>
+
+    <h3>Create Student Account</h3>
+
+    <input id="name" type="text" placeholder="Full Name">
+    <input id="email" type="email" placeholder="Email Address">
+    <input id="password" type="password" placeholder="Password (minimum 6 characters)">
+
+    <button id="signup">Register</button>
+
+    <hr style="border-color:#34465a;margin:25px 0">
+
+    <h3>Student Login</h3>
+
+    <input id="loginEmail" type="email" placeholder="Email Address">
+    <input id="loginPassword" type="password" placeholder="Password">
+
+    <span class="forgot" id="forgotPassword">Forgot Password?</span>
+
+    <button id="login">Login</button>
+
+    <p id="message"></p>
+
+</div>
+
+<script type="module">
+import { supabase } from './supabase-config.js';
+
+const message = document.getElementById('message');
+
+// STUDENT REGISTRATION
+document.getElementById('signup').addEventListener('click', async () => {
+
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+
+    if (!name || !email || password.length < 6) {
+        message.textContent = 'Enter your name, email and password of at least 6 characters.';
+        return;
+    }
+
+    message.textContent = 'Creating account...';
+
+    const { error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+            data: { full_name: name }
+        }
+    });
+
+    if (error) {
+        message.textContent = error.message;
+        return;
+    }
+
+    message.textContent =
+        'Registration successful! Check your email to confirm your account.';
+});
+
+
+// STUDENT LOGIN
+document.getElementById('login').addEventListener('click', async () => {
+
+    const email = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value;
+
+    if (!email || !password) {
+        message.textContent = 'Enter your email and password.';
+        return;
+    }
+
+    message.textContent = 'Logging in...';
+
+    const { data, error } = await supabase.auth.signInWithPassword({
+        email,
+        password
+    });
+
+    if (error) {
+        message.textContent = error.message;
+        return;
+    }
+
+    const { error: profileError } = await supabase
+        .from('profiles')
+        .upsert({
+            id: data.user.id,
+            full_name: data.user.user_metadata.full_name || ''
+        });
+
+    if (profileError) {
+        message.textContent =
+            'Login successful, but profile setup failed: ' + profileError.message;
+        return;
+    }
+
+    message.textContent = 'Login successful! Opening CyberAcademy...';
+
+    window.location.href = './index.html';
+});
+
+
+// FORGOT PASSWORD
+document.getElementById('forgotPassword').addEventListener('click', async () => {
+
+    const email = document.getElementById('loginEmail').value.trim();
+
+    if (!email) {
+        message.textContent = 'First enter your registered email in the login email field.';
+        return;
+    }
+
+    message.textContent = 'Sending password reset email...';
+
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin + '/reset-password.html'
+    });
+
+    if (error) {
+        message.textContent = 'Error: ' + error.message;
+        return;
+    }
+
+    message.textContent =
+        'Password reset link sent! Check your email inbox and spam folder.';
+});
+
+</script>
+
+</body>
+</html>
