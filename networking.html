@@ -220,6 +220,42 @@ footer {
         font-size: 27px;
     }
 }
+.course-progress {
+    background: #0d192b;
+    border: 1px solid #1c334b;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 30px;
+}
+
+.progress-track {
+    background: #26384b;
+    height: 12px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 14px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #00e6a0;
+    transition: width 0.3s;
+}
+
+.completion-box {
+    margin-top: 18px;
+    padding: 15px;
+    background: #102c29;
+    border: 1px solid #00a77b;
+    border-radius: 9px;
+}
+
+.module-status {
+    color: #00e6a0;
+    margin-top: 10px;
+    font-size: 14px;
+}
 </style>
 </head>
 
@@ -271,6 +307,16 @@ footer {
         <a href="#modules" class="btn">Explore Course Modules</a>
 
     </section>
+<section class="course-progress">
+    <h2>My Networking Progress</h2>
+    <h2 id="progressText" style="color:#00e6a0;">0%</h2>
+
+    <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <p id="progressDetail">0 of 6 modules completed</p>
+</section>
 
     <section class="stats">
 
@@ -521,6 +567,120 @@ function checkQuiz() {
     } else {
         result.textContent = "Incorrect. Review Module 04 and try again.";
         result.style.color = "#ff7777";
+    }
+}
+</script>
+<script type="module">
+import { supabase } from './supabase-config.js';
+
+// Check student login
+const { data: sessionData, error: sessionError } =
+    await supabase.auth.getSession();
+
+const user = sessionData?.session?.user;
+
+if (sessionError || !user) {
+    window.location.href = './login.html';
+} else {
+
+    const lessons = document.querySelectorAll('.lesson[id^="l"]');
+
+    // Load this student's networking progress
+    const { data: record, error: loadError } = await supabase
+        .from('course_progress')
+        .select('completed_modules')
+        .eq('user_id', user.id)
+        .eq('course_name', 'networking')
+        .maybeSingle();
+
+    if (loadError) {
+        alert('Progress loading error: ' + loadError.message);
+    } else {
+
+        let completedModules = Array.isArray(record?.completed_modules)
+            ? record.completed_modules
+            : [];
+
+        function updateProgress() {
+            const count = completedModules.length;
+            const percent = Math.round((count / lessons.length) * 100);
+
+            document.getElementById('progressText').textContent =
+                percent + '%';
+
+            document.getElementById('progressFill').style.width =
+                percent + '%';
+
+            document.getElementById('progressDetail').textContent =
+                count + ' of ' + lessons.length + ' modules completed';
+        }
+
+        lessons.forEach((lesson) => {
+
+            const moduleNumber = Number(lesson.id.replace('l', ''));
+
+            const box = document.createElement('div');
+            box.className = 'completion-box';
+
+            const button = document.createElement('button');
+            button.className = 'btn';
+
+            const status = document.createElement('div');
+            status.className = 'module-status';
+
+            function renderStatus() {
+                const done = completedModules.includes(moduleNumber);
+
+                button.textContent = done
+                    ? '✓ Module Completed'
+                    : 'Mark Module Complete';
+
+                button.disabled = done;
+
+                status.textContent = done
+                    ? 'Completed — saved to your account'
+                    : 'Finish studying this module, then mark it complete.';
+            }
+
+            button.addEventListener('click', async () => {
+
+                button.disabled = true;
+                button.textContent = 'Saving...';
+
+                const nextModules = [...new Set([
+                    ...completedModules,
+                    moduleNumber
+                ])].sort((a, b) => a - b);
+
+                const { error } = await supabase
+                    .from('course_progress')
+                    .upsert({
+                        user_id: user.id,
+                        course_name: 'networking',
+                        completed_modules: nextModules,
+                        updated_at: new Date().toISOString()
+                    }, {
+                        onConflict: 'user_id,course_name'
+                    });
+
+                if (error) {
+                    alert('Could not save progress: ' + error.message);
+                    renderStatus();
+                } else {
+                    completedModules = nextModules;
+                    renderStatus();
+                    updateProgress();
+                }
+            });
+
+            box.appendChild(button);
+            box.appendChild(status);
+            lesson.appendChild(box);
+
+            renderStatus();
+        });
+
+        updateProgress();
     }
 }
 </script>
