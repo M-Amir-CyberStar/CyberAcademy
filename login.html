@@ -51,6 +51,22 @@ input {
     color: white;
 }
 
+input:focus {
+    outline: 1px solid #00e6a0;
+    border-color: #00e6a0;
+}
+
+.field-label {
+    display: block;
+    margin-top: 10px;
+    color: #dce6ef;
+    font-size: 14px;
+}
+
+.required {
+    color: #00e6a0;
+}
+
 button {
     width: 100%;
     padding: 13px;
@@ -95,9 +111,30 @@ button.secondary {
 
     <h3>Create Student Account</h3>
 
-    <input id="name" type="text" placeholder="Full Name">
-    <input id="email" type="email" placeholder="Email Address">
-    <input id="password" type="password" placeholder="Password (minimum 6 characters)">
+    <label class="field-label">Full Name <span class="required">*</span></label>
+    <input id="name" type="text"
+        placeholder="Enter your full name"
+        autocomplete="name"
+        required>
+
+    <label class="field-label">Username <span class="required">*</span></label>
+    <input id="username" type="text"
+        placeholder="Choose a username"
+        autocomplete="username"
+        required>
+
+    <label class="field-label">Email Address <span class="required">*</span></label>
+    <input id="email" type="email"
+        placeholder="Enter your email"
+        autocomplete="email"
+        required>
+
+    <label class="field-label">Password <span class="required">*</span></label>
+    <input id="password" type="password"
+        placeholder="Password (minimum 6 characters)"
+        autocomplete="new-password"
+        minlength="6"
+        required>
 
     <button id="signup">Register</button>
 
@@ -105,8 +142,13 @@ button.secondary {
 
     <h3>Student Login</h3>
 
-    <input id="loginEmail" type="email" placeholder="Email Address">
-    <input id="loginPassword" type="password" placeholder="Password">
+    <input id="loginEmail" type="email"
+        placeholder="Email Address"
+        autocomplete="email">
+
+    <input id="loginPassword" type="password"
+        placeholder="Password"
+        autocomplete="current-password">
 
     <span class="forgot" id="forgotPassword">Forgot Password?</span>
 
@@ -125,11 +167,23 @@ const message = document.getElementById('message');
 document.getElementById('signup').addEventListener('click', async () => {
 
     const name = document.getElementById('name').value.trim();
+    const username = document.getElementById('username').value.trim();
     const email = document.getElementById('email').value.trim();
     const password = document.getElementById('password').value;
 
-    if (!name || !email || password.length < 6) {
-        message.textContent = 'Enter your name, email and password of at least 6 characters.';
+    if (!name || !username || !email || !password) {
+        message.textContent = 'Please fill in all required fields.';
+        return;
+    }
+
+    if (password.length < 6) {
+        message.textContent = 'Password must be at least 6 characters.';
+        return;
+    }
+
+    if (!/^[a-zA-Z0-9_.-]+$/.test(username)) {
+        message.textContent =
+            'Username can only contain letters, numbers, dots, underscores and hyphens.';
         return;
     }
 
@@ -139,7 +193,10 @@ document.getElementById('signup').addEventListener('click', async () => {
         email,
         password,
         options: {
-            data: { full_name: name }
+            data: {
+                full_name: name,
+                username: username
+            }
         }
     });
 
