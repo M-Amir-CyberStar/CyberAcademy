@@ -1,4 +1,8 @@
 
+/* =====================================
+   CYBERACADEMY - MAIN STYLESHEET
+===================================== */
+
 * {
     margin: 0;
     padding: 0;
@@ -39,7 +43,9 @@ a {
     color: var(--green);
 }
 
-/* NAVIGATION */
+/* =====================================
+   NAVIGATION
+===================================== */
 
 .navbar {
     min-height: 82px;
@@ -94,7 +100,9 @@ a {
     color: #04120e !important;
 }
 
-/* HERO */
+/* =====================================
+   HERO
+===================================== */
 
 .hero {
     min-height: 600px;
@@ -191,7 +199,9 @@ a {
     color: #04130e;
 }
 
-/* TRUST STRIP */
+/* =====================================
+   TRUST STRIP
+===================================== */
 
 .trust-strip {
     display: grid;
@@ -216,7 +226,9 @@ a {
     font-size: 13px;
 }
 
-/* STUDENT OVERVIEW */
+/* =====================================
+   STUDENT OVERVIEW
+===================================== */
 
 .student-overview {
     padding: 65px 8%;
@@ -268,7 +280,9 @@ a {
     background: var(--green);
 }
 
-/* COURSE SECTION */
+/* =====================================
+   COURSE SECTION
+===================================== */
 
 .courses {
     padding: 90px 8%;
@@ -329,7 +343,9 @@ a {
     margin-bottom: 22px;
 }
 
-/* LIVE LAB */
+/* =====================================
+   LIVE LAB
+===================================== */
 
 .live-lab {
     padding: 85px 8%;
@@ -448,7 +464,9 @@ a {
     font-size: 13px;
 }
 
-/* THREAT MAP */
+/* =====================================
+   GLOBAL THREAT MAP
+===================================== */
 
 .global-threat-map {
     padding: 85px 8%;
@@ -486,7 +504,150 @@ a {
     color: var(--green);
 }
 
-/* INSTRUCTOR */
+/* =====================================
+   STUDENT TESTIMONIALS - FINAL DESIGN
+===================================== */
+
+.testimonials {
+    padding: 90px 7%;
+    background:
+        radial-gradient(ellipse at top, rgba(0, 230, 160, .08), transparent 55%),
+        #07111f;
+}
+
+.testimonial-wrapper {
+    max-width: 1200px;
+    margin: auto;
+    padding: 55px;
+    background: linear-gradient(145deg, #102238, #0a1727);
+    border: 1px solid #294257;
+    border-radius: 22px;
+    box-shadow: 0 20px 55px rgba(0, 0, 0, .3);
+}
+
+.testimonial-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.testimonial-heading .tag {
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.testimonial-heading h2 {
+    color: #fff;
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.testimonial-heading > p:last-child {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 20px;
+}
+
+.review-card {
+    grid-column: span 2;
+    position: relative;
+    padding: 28px;
+    min-height: 270px;
+    background: #0b1a2b;
+    border: 1px solid #263e52;
+    border-radius: 15px;
+    text-align: left;
+    transition: .3s ease;
+}
+
+.review-card:nth-child(4) {
+    grid-column: 2 / span 2;
+}
+
+.review-card:nth-child(5) {
+    grid-column: 4 / span 2;
+}
+
+.review-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--green);
+    box-shadow: 0 12px 30px rgba(0, 230, 160, .10);
+}
+
+.review-quote {
+    display: block;
+    color: var(--green);
+    opacity: .65;
+    font-family: Georgia, serif;
+    font-size: 58px;
+    line-height: 1;
+    margin-bottom: 15px;
+}
+
+.review-card h3 {
+    color: #fff;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.review-card > p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.review-footer {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-top: 22px;
+    padding-top: 17px;
+    border-top: 1px solid #263e52;
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.review-icon {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    background: rgba(0, 230, 160, .10);
+    border: 1px solid rgba(0, 230, 160, .2);
+    border-radius: 50%;
+    font-size: 17px;
+}
+
+.review-bottom {
+    margin-top: 42px;
+    padding-top: 30px;
+    border-top: 1px solid #294257;
+    text-align: center;
+}
+
+.review-bottom h3 {
+    color: #fff;
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.review-bottom p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+/* =====================================
+   INSTRUCTOR
+===================================== */
 
 .instructor {
     padding: 85px 8%;
@@ -527,7 +688,9 @@ a {
     color: var(--muted);
 }
 
-/* ABOUT */
+/* =====================================
+   ABOUT
+===================================== */
 
 .about {
     padding: 85px 8%;
@@ -560,7 +723,9 @@ a {
     color: #25d366;
 }
 
-/* CONTACT */
+/* =====================================
+   CONTACT
+===================================== */
 
 .contact {
     padding: 85px 8%;
@@ -573,7 +738,9 @@ a {
     margin-bottom: 25px;
 }
 
-/* FOOTER */
+/* =====================================
+   FOOTER
+===================================== */
 
 footer {
     padding: 28px 15px;
@@ -587,7 +754,9 @@ footer p {
     font-size: 13px;
 }
 
-/* RESPONSIVE DESIGN */
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
 
 @media (max-width: 1000px) {
     .navbar {
@@ -606,6 +775,22 @@ footer p {
 
     .course-container {
         grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .testimonial-wrapper {
+        padding: 35px 25px;
+    }
+
+    .testimonial-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .review-card,
+    .review-card:nth-child(4),
+    .review-card:nth-child(5) {
+        grid-column: auto;
     }
 }
 
@@ -696,4 +881,133 @@ footer p {
     .contact {
         padding: 60px 6%;
     }
+
+    .testimonials {
+        padding: 55px 5%;
+    }
+
+    .testimonial-wrapper {
+        padding: 30px 18px;
+    }
+
+    .testimonial-heading h2 {
+        font-size: 28px;
+    }
+
+    .testimonial-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .review-card,
+    .review-card:nth-child(4),
+    .review-card:nth-child(5) {
+        grid-column: auto;
+        min-height: auto;
+    }
 }
+
+/* STUDENT REVIEW CARDS */
+.testimonials {
+    padding: 70px 7%;
+    background: #08111f;
+}
+
+.testimonial-wrapper {
+    max-width: 1100px;
+    margin: auto;
+    text-align: center;
+}
+
+.testimonial-wrapper h2 {
+    color: white;
+    margin: 10px 0 30px;
+    font-size: 30px;
+}
+
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.review-card {
+    background: #102238;
+    border: 1px solid #263d52;
+    border-radius: 12px;
+    padding: 22px;
+    text-align: left;
+    transition: 0.3s;
+}
+
+.review-card:hover {
+    transform: translateY(-5px);
+    border-color: #00e6a0;
+}
+
+.review-card h3 {
+    color: white;
+    font-size: 17px;
+}
+
+.review-label {
+    color: #9aabba;
+    font-size: 12px;
+}
+
+.review-stars {
+    color: #f5b942;
+    font-size: 20px;
+    margin: 12px 0;
+    letter-spacing: 2px;
+}
+
+.review-card p {
+    color: #c1ccd8;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+@media (max-width: 800px) {
+    .testimonial-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .testimonial-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* SOCIAL MEDIA LINKS */
+.social-links {
+
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+
+.social-links a {
+    text-decoration: none;
+    color: #00e6a0;
+    background: #102238;
+    border: 1px solid #263d52;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+
+.social-links a:hover {
+    background: #00e6a0;
+    color: #08111f;
+    transform: translateY(-4px);
+}
+
+

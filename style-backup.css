@@ -1,0 +1,660 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #08111f;
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+/* NAVIGATION */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #0d192b;
+}
+
+.logo {
+    color: white;
+    font-size: 25px;
+}
+
+.logo span, .hero h1 span {
+    color: #00e6a0;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 28px;
+}
+
+.navbar a {
+    color: #ddd;
+    text-decoration: none;
+}
+
+.navbar a:hover {
+    color: #00e6a0;
+}
+
+/* HERO SECTION */
+.hero {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    padding: 70px 10%;
+    background: radial-gradient(circle at 80% 40%, #123d42, #08111f 55%);
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.tag {
+    color: #00e6a0;
+    letter-spacing: 3px;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    line-height: 1.2;
+    margin-bottom: 22px;
+}
+
+.hero-content > p:not(.tag) {
+    color: #b9c5d3;
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+/* BUTTONS */
+.btn {
+    display: inline-block;
+    padding: 13px 26px;
+    background: #00e6a0;
+    color: #06131c;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.btn:hover {
+    background: #00bd85;
+}
+
+/* GENERAL SECTIONS */
+.courses, .about, .contact {
+    padding: 80px 8%;
+    text-align: center;
+}
+
+.courses h2, .about h2, .contact h2 {
+    font-size: 34px;
+    margin-bottom: 35px;
+}
+
+/* COURSE CARDS - THREE IN ONE ROW */
+.course-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 25px;
+    width: 100%;
+}
+
+.course-card {
+    background: #111f32;
+    border: 1px solid #23384b;
+    border-radius: 12px;
+    padding: 30px 22px;
+    width: 100%;
+    transition: 0.3s;
+}
+
+.course-card:hover {
+    transform: translateY(-8px);
+    border-color: #00e6a0;
+}
+
+.course-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.course-card h3 {
+    margin-bottom: 12px;
+    color: #00e6a0;
+}
+
+.course-card p, .about > p:last-child, .contact > p:last-of-type {
+    color: #b9c5d3;
+}
+
+/* ABOUT SECTION */
+.about {
+    background: #0d192b;
+}
+
+.about > p:last-child {
+    max-width: 650px;
+    margin: auto;
+}
+
+/* CONTACT SECTION */
+.contact {
+    background: #08111f;
+}
+
+/* FOOTER */
+footer {
+    background: #0d192b;
+    color: #9baabd;
+    text-align: center;
+    padding: 22px;
+}
+
+/* INSTRUCTOR SECTION */
+.instructor {
+    padding: 80px 10%;
+    background: #0d192b;
+    text-align: center;
+}
+
+.instructor-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 45px;
+    max-width: 850px;
+    margin: auto;
+    text-align: left;
+}
+
+.instructor-content img {
+    width: 260px;
+    height: 310px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 15px;
+    border: 2px solid #00e6a0;
+    box-shadow: 0 0 20px rgba(0, 230, 160, 0.2);
+}
+
+.instructor-content h2 {
+    font-size: 36px;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.instructor-content h3 {
+    color: #00e6a0;
+    margin-bottom: 15px;
+}
+
+.instructor-content p {
+    color: #b9c5d3;
+    line-height: 1.8;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+    .course-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+@media (max-width: 650px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .navbar ul {
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .courses h2, .about h2, .contact h2 {
+        font-size: 27px;
+    }
+
+    .course-container {
+        grid-template-columns: 1fr;
+    }
+
+    .instructor-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+/* WHATSAPP CONTACT */
+.whatsapp-contact {
+    margin-top: 25px;
+}
+
+.whatsapp-contact a {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 22px;
+    background: #102c2a;
+    border: 1px solid #25D366;
+    border-radius: 10px;
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.whatsapp-contact a:hover {
+    background: #164b35;
+    transform: translateY(-4px);
+}
+
+.whatsapp-icon {
+    font-size: 32px;
+    color: #25D366;
+}
+
+.whatsapp-contact strong {
+    color: #25D366;
+}
+
+/* LIVE ETHICAL HACKING LAB */
+.live-lab {
+    padding: 80px 8%;
+    text-align: center;
+    background: #0a1624;
+}
+
+.live-lab h2 {
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.lab-description {
+    color: #b9c5d3;
+    margin-bottom: 35px;
+}
+
+.terminal {
+    max-width: 900px;
+    margin: auto;
+    background: #050b10;
+    border: 1px solid #00e6a0;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: left;
+    box-shadow: 0 0 25px rgba(0,230,160,0.12);
+}
+
+.terminal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 15px 20px;
+    background: #142334;
+    color: #dce8ef;
+    font-size: 13px;
+}
+
+.terminal-dots {
+    display: flex;
+    gap: 6px;
+}
+
+.terminal-dots span {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #ff5f57;
+}
+
+.terminal-dots span:nth-child(2) {
+    background: #febc2e;
+}
+
+.terminal-dots span:nth-child(3) {
+    background: #28c840;
+}
+
+.terminal-status {
+    color: #00e6a0;
+}
+
+.terminal-output {
+    min-height: 280px;
+    max-height: 350px;
+    overflow-y: auto;
+    padding: 22px;
+    color: #c5d5d0;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.terminal-output p {
+    margin: 3px 0;
+    overflow-wrap: anywhere;
+}
+
+.terminal-green {
+    color: #00e6a0;
+}
+
+.terminal-input-line {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 20px;
+    border-top: 1px solid #1c3440;
+    color: #00e6a0;
+    font-family: Consolas, monospace;
+}
+
+.terminal-input-line input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+}
+
+.terminal-input-line button {
+    background: #00e6a0;
+    color: #06131c;
+    border: none;
+    border-radius: 5px;
+    padding: 9px 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.terminal-input-line button:hover {
+    background: #00bd85;
+}
+
+.lab-hint {
+    color: #8fa5b7;
+    font-size: 13px;
+    margin-top: 18px;
+}
+
+@media (max-width: 650px) {
+    .terminal-input-line {
+        flex-wrap: wrap;
+    }
+
+    .terminal-input-line span {
+        font-size: 11px;
+    }
+
+    .live-lab h2 {
+        font-size: 27px;
+    }
+}
+
+/* GLOBAL CYBER THREAT MAP */
+.global-threat-map {
+    padding: 80px 8%;
+    text-align: center;
+    background: #08111f;
+}
+
+.global-threat-map h2 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.global-threat-map > p:not(.tag) {
+    color: #b9c5d3;
+    margin-bottom: 25px;
+}
+
+.threat-map-frame {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    overflow: hidden;
+    border: 1px solid #00e6a0;
+    border-radius: 12px;
+    box-shadow: 0 0 25px rgba(0,230,160,0.15);
+}
+
+.threat-map-frame iframe {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1200 / 630;
+    border: 0;
+}
+
+.map-credit {
+    margin-top: 15px;
+    font-size: 13px;
+    color: #b9c5d3;
+}
+
+.map-credit a {
+    color: #00e6a0;
+}
+
+/* HOMEPAGE HERO IMAGE */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 65px 8%;
+    min-height: 520px;
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 600px;
+}
+
+.hero-image {
+    flex: 0 0 34%;
+    max-width: 390px;
+}
+
+.hero-image img {
+    display: block;
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 16px;
+    border: 2px solid #00e6a0;
+    box-shadow: 0 0 25px rgba(0, 230, 160, 0.2);
+}
+
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 50px 7%;
+    }
+
+    .hero-image {
+        flex: none;
+        width: 100%;
+        max-width: 340px;
+    }
+}
+
+
+/* ==============================
+   CYBERACADEMY LIVE TERMINAL
+============================== */
+
+.live-lab {
+    padding: 80px 8%;
+    text-align: center;
+    background: #08111f;
+}
+
+.live-lab h2 {
+    font-size: 34px;
+    margin-bottom: 15px;
+    color: #ffffff;
+}
+
+.lab-description {
+    color: #b9c5d3;
+    margin-bottom: 30px;
+}
+
+.terminal {
+    max-width: 950px;
+    margin: 30px auto;
+    background: #050b12;
+    border: 1px solid #00e6a0;
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: left;
+    box-shadow: 0 0 30px rgba(0, 230, 160, 0.15);
+}
+
+.terminal-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 20px;
+    background: #142235;
+    color: #ffffff;
+    border-bottom: 1px solid #263c4e;
+    font-size: 14px;
+}
+
+.terminal-dots {
+    display: flex;
+    gap: 7px;
+}
+
+.terminal-dots span {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #ff5f56;
+}
+
+.terminal-dots span:nth-child(2) {
+    background: #ffbd2e;
+}
+
+.terminal-dots span:nth-child(3) {
+    background: #27c93f;
+}
+
+.terminal-status {
+    margin-left: auto;
+    color: #00e6a0;
+}
+
+.terminal-output {
+    height: 260px;
+    overflow-y: auto;
+    padding: 22px;
+    color: #c4d5e5;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.terminal-output p {
+    margin-bottom: 5px;
+}
+
+.terminal-green {
+    color: #00e6a0 !important;
+}
+
+.terminal-input-line {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 20px;
+    background: #0c1725;
+    border-top: 1px solid #263c4e;
+}
+
+.terminal-input-line > span {
+    color: #00e6a0;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+}
+
+.terminal-input-line input {
+    flex: 1;
+    min-width: 0;
+    background: #050b12;
+    color: #00e6a0;
+    border: 1px solid #263c4e;
+    border-radius: 5px;
+    padding: 11px;
+    outline: none;
+    font-family: Consolas, monospace;
+}
+
+.terminal-input-line input:focus {
+    border-color: #00e6a0;
+}
+
+.terminal-input-line button {
+    padding: 11px 20px;
+    background: #00e6a0;
+    color: #06131c;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.terminal-input-line button:hover {
+    background: #00bd85;
+}
+
+.lab-hint {
+    color: #9baabd;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+@media (max-width: 650px) {
+    .terminal-input-line {
+        flex-wrap: wrap;
+    }
+
+    .terminal-input-line input {
+        width: 100%;
+    }
+
+    .terminal-header {
+        gap: 8px;
+        font-size: 11px;
+    }
+}
+
