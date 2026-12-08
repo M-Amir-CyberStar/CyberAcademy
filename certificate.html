@@ -1,0 +1,911 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberAcademy | Certificate of Completion</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+:root {
+    --navy-dark: #041329;
+    --navy-main: #071e3d;
+    --navy-mid: #0d2a52;
+    --gold-light: #f8e59e;
+    --gold-main: #c79628;
+    --gold-dark: #885e11;
+    --text-dark: #101826;
+    --text-muted: #2c374b;
+    --paper-bg: #fcfbf7;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: #1c222b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    font-family: "Montserrat", sans-serif;
+    color: var(--text-dark);
+}
+
+.page-wrapper {
+    width: 100%;
+    max-width: 1050px;
+    display: flex;
+    justify-content: center;
+}
+
+.certificate {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1050 / 745;
+    background: radial-gradient(circle at 50% 45%, #ffffff 0%, var(--paper-bg) 72%, #f4efe2 100%);
+    border: 3px solid var(--gold-main);
+    box-shadow: 0 24px 60px rgba(0,0,0,.45),
+        inset 0 0 0 4px #ffffff,
+        inset 0 0 0 6px rgba(199,150,40,.45);
+    overflow: hidden;
+}
+
+.bg-waves {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.bg-waves path {
+    fill: none;
+    stroke: rgba(199,150,40,.16);
+    stroke-width: 2;
+}
+
+.corner-top-left,
+.corner-bottom-right {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.corner-top-left {
+    top: 0;
+    left: 0;
+    width: 34%;
+    height: auto;
+}
+
+.corner-bottom-right {
+    bottom: 0;
+    right: 0;
+    width: 44%;
+    height: auto;
+}
+
+.cert-content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    padding: 36px 56px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.cert-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding-left: 72px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-shield {
+    width: 58px;
+    height: 66px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 3px 6px rgba(7,30,61,.25));
+}
+
+.brand-name {
+    font-size: clamp(24px,3vw,38px);
+    font-weight: 800;
+    letter-spacing: -.5px;
+    line-height: 1.05;
+}
+
+.brand-cyber {
+    color: var(--navy-main);
+}
+
+.brand-academy {
+    color: #1673b8;
+}
+
+.brand-tagline {
+    margin-top: 5px;
+    font-size: clamp(9px,1vw,12px);
+    font-weight: 700;
+    letter-spacing: 2.6px;
+    color: var(--navy-main);
+    position: relative;
+    display: inline-block;
+    padding: 0 18px;
+}
+
+.brand-tagline:before,
+.brand-tagline:after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 12px;
+    height: 1.5px;
+    background: var(--gold-main);
+}
+
+.brand-tagline:before { left: 0; }
+.brand-tagline:after { right: 0; }
+
+.header-laurel {
+    width: clamp(78px,9.5vw,108px);
+    height: auto;
+    flex-shrink: 0;
+}
+
+.cert-main {
+    text-align: center;
+    margin-top: -10px;
+}
+
+.cert-title {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(32px,4.4vw,50px);
+    font-weight: 700;
+    color: var(--navy-dark);
+    letter-spacing: .4px;
+    line-height: 1.15;
+}
+
+.cert-subtitle {
+    margin-top: 10px;
+    font-size: clamp(13px,1.55vw,18px);
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+.recipient-name {
+    font-family: "Great Vibes", cursive;
+    font-size: clamp(46px,6.4vw,74px);
+    font-weight: 400;
+    color: var(--navy-main);
+    line-height: 1.12;
+    margin: 6px 0 8px;
+}
+
+.gold-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: min(460px,68%);
+    margin: 0 auto 12px;
+}
+
+.gold-divider .line {
+    flex: 1;
+    height: 1.5px;
+    background: linear-gradient(90deg,transparent,var(--gold-main),var(--gold-light),var(--gold-main),transparent);
+}
+
+.gold-divider .diamond {
+    width: 9px;
+    height: 9px;
+    background: linear-gradient(135deg,var(--gold-light),var(--gold-main));
+    transform: rotate(45deg);
+    border: 1px solid var(--gold-dark);
+}
+
+.course-intro {
+    font-size: clamp(12.5px,1.45vw,16.5px);
+    font-weight: 500;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+}
+
+.ribbon-wrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px;
+}
+
+.ribbon-banner {
+    position: relative;
+    z-index: 2;
+    background: linear-gradient(180deg,#0d2b54 0%,#061b38 55%,#031024 100%);
+    border-top: 2px solid var(--gold-light);
+    border-bottom: 2px solid var(--gold-dark);
+    padding: 10px 44px;
+    box-shadow: 0 8px 18px rgba(4,19,41,.28);
+}
+
+.course-name {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(22px,3vw,35px);
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: .3px;
+}
+
+.ribbon-tail {
+    position: relative;
+    z-index: 1;
+    width: 34px;
+    height: 44px;
+    background: linear-gradient(135deg,var(--gold-light),var(--gold-main) 55%,var(--gold-dark));
+    box-shadow: 0 5px 12px rgba(0,0,0,.2);
+}
+
+.ribbon-tail-left {
+    margin-right: -8px;
+    transform: translateY(6px);
+    clip-path: polygon(0 0,100% 0,100% 100%,0 100%,22% 50%);
+}
+
+.ribbon-tail-right {
+    margin-left: -8px;
+    transform: translateY(6px);
+    clip-path: polygon(0 0,100% 0,78% 50%,100% 100%,0 100%);
+}
+
+.dedication-text {
+    font-size: clamp(12.5px,1.45vw,16.5px);
+    font-weight: 500;
+    color: var(--text-dark);
+}
+
+.cert-meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    margin-top: 4px;
+}
+
+.meta-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.meta-icon {
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+}
+
+.meta-text {
+    font-size: clamp(12px,1.35vw,15px);
+    text-align: left;
+}
+
+.meta-label {
+    font-weight: 500;
+    color: var(--text-dark);
+    margin-right: 4px;
+}
+
+.meta-value {
+    font-weight: 700;
+    color: var(--navy-dark);
+}
+
+.meta-divider {
+    width: 1.5px;
+    height: 26px;
+    background: rgba(7,30,61,.35);
+}
+
+.cert-footer {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: end;
+    gap: 20px;
+    padding-right: 115px;
+}
+
+.signature-block {
+    max-width: 270px;
+    text-align: center;
+}
+
+.signature-script {
+    font-family: "Great Vibes", cursive;
+    font-size: clamp(28px,3.4vw,40px);
+    color: var(--navy-dark);
+    line-height: 1;
+    margin-bottom: 4px;
+}
+
+.signature-line {
+    width: 100%;
+    height: 1.5px;
+    background: var(--navy-dark);
+    margin-bottom: 6px;
+}
+
+.signature-role {
+    font-size: clamp(10px,1.1vw,12.5px);
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.seal-block {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: -14px;
+}
+
+.seal-svg {
+    width: clamp(90px,10.5vw,122px);
+    height: auto;
+    filter: drop-shadow(0 6px 12px rgba(0,0,0,.22));
+}
+
+.qr-block {
+    justify-self: end;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: translate(86px,8px);
+}
+
+.qr-frame {
+    background: #ffffff;
+    padding: 5px;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.2);
+    min-width: 82px;
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#qrcode img,
+#qrcode canvas {
+    display: block;
+    width: 72px;
+    height: 72px;
+}
+
+.verify-label {
+    margin-top: 4px;
+    font-size: clamp(10px,1.05vw,12px);
+    font-weight: 700;
+    color: #ffffff;
+    text-shadow: 0 1px 3px rgba(0,0,0,.65);
+}
+
+.actions {
+    text-align: center;
+    margin: 22px auto;
+}
+
+.actions button {
+    background: var(--navy-main);
+    color: white;
+    border: 1px solid var(--gold-main);
+    padding: 12px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 5px;
+    font-size: 14px;
+}
+
+.actions button:hover {
+    background: var(--gold-dark);
+}
+
+/* Mobile */
+@media(max-width:768px) {
+    body { padding: 10px; }
+
+    .certificate {
+        aspect-ratio: auto;
+        min-height: 650px;
+    }
+
+    .cert-content {
+        padding: 20px 18px 24px;
+        gap: 18px;
+    }
+
+    .cert-header { padding-left: 36px; }
+
+    .cert-meta {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .meta-divider { display: none; }
+
+    .cert-footer {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        padding-right: 0;
+        gap: 18px;
+    }
+
+    .qr-block {
+        justify-self: center;
+        transform: none;
+    }
+
+    .verify-label {
+        color: var(--navy-dark);
+        text-shadow: none;
+    }
+}
+
+/* Print / Save PDF */
+@media print {
+
+    @page {
+        size: A4 landscape;
+        margin: 0;
+    }
+
+    html, body {
+        width: 297mm;
+        height: 210mm;
+        margin: 0;
+        padding: 0;
+        background: #ffffff;
+        display: block;
+    }
+
+    .page-wrapper {
+        width: 297mm;
+        height: 210mm;
+        max-width: none;
+        margin: 0;
+        display: block;
+    }
+
+    .certificate {
+        width: 297mm;
+        height: 210mm;
+        aspect-ratio: auto;
+        min-height: 0;
+        border: 3px solid var(--gold-main);
+        box-shadow: inset 0 0 0 4px #ffffff,
+            inset 0 0 0 6px rgba(199,150,40,.45);
+        break-inside: avoid;
+        page-break-inside: avoid;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .cert-content {
+        padding: 9mm 16mm 8mm;
+    }
+
+    .cert-header { padding-left: 19mm; }
+    .cert-main { margin-top: -2mm; }
+    .cert-title { font-size: 35pt; }
+    .cert-subtitle { font-size: 11pt; }
+    .recipient-name { font-size: 52pt; }
+    .course-intro { font-size: 10pt; margin-bottom: 2mm; }
+    .ribbon-banner { padding: 2.5mm 11mm; }
+    .course-name { font-size: 20pt; }
+    .dedication-text { font-size: 10pt; }
+    .cert-meta { margin-top: 2mm; gap: 12mm; }
+
+    .cert-footer {
+        padding-right: 0;
+        grid-template-columns: 1fr auto 1fr;
+    }
+
+    .signature-script { font-size: 32pt; }
+    .signature-role { font-size: 9pt; }
+    .seal-svg { width: 28mm; }
+
+    .qr-block {
+        transform: none !important;
+        display: flex !important;
+        justify-self: end !important;
+        align-items: center !important;
+        flex-direction: column !important;
+        position: relative !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        overflow: visible !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    .qr-frame {
+        display: flex !important;
+        width: 24mm !important;
+        height: 24mm !important;
+        min-width: 24mm !important;
+        min-height: 24mm !important;
+        padding: 2mm !important;
+        background: #ffffff !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+        visibility: visible !important;
+    }
+
+    #qrcode {
+        display: block !important;
+        width: 19mm !important;
+        height: 19mm !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        overflow: visible !important;
+    }
+
+    #qrcode canvas,
+    #qrcode img {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        width: 19mm !important;
+        height: 19mm !important;
+        max-width: none !important;
+    }
+
+    .verify-label {
+        color: var(--navy-dark) !important;
+        text-shadow: none !important;
+        font-size: 8pt;
+    }
+
+    .actions {
+        display: none !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="page-wrapper">
+<article class="certificate" aria-label="Certificate of Completion">
+
+<svg class="bg-waves" viewBox="0 0 1200 848" preserveAspectRatio="none" aria-hidden="true">
+<path d="M-60 220 C210 140 380 340 650 250 C890 170 1050 90 1260 150"/>
+<path d="M-60 320 C240 250 410 470 720 360 C950 280 1080 210 1260 260"/>
+<path d="M-60 460 C260 390 500 620 820 490 C1010 410 1130 370 1260 410"/>
+<path d="M-60 610 C290 540 560 740 910 620 C1060 565 1160 540 1260 570"/>
+</svg>
+
+<svg class="corner-top-left" viewBox="0 0 420 340" aria-hidden="true">
+<defs>
+<linearGradient id="goldGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" stop-color="#f5df93"/>
+<stop offset="45%" stop-color="#c99b2e"/>
+<stop offset="100%" stop-color="#8b6214"/>
+</linearGradient>
+<linearGradient id="navyGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" stop-color="#0b2342"/>
+<stop offset="100%" stop-color="#031024"/>
+</linearGradient>
+</defs>
+<path d="M0 0 L340 0 C190 45 95 155 0 295Z" fill="url(#navyGrad1)"/>
+<path d="M15 0 L375 0 C225 55 125 175 0 330 L0 295 C95 155 190 45 340 0Z" fill="url(#goldGrad1)"/>
+<path d="M0 185 C65 120 130 55 215 0 L255 0 C155 65 80 145 0 245Z" fill="url(#navyGrad1)"/>
+<path d="M0 245 C80 145 155 65 255 0 L272 0 C170 70 92 155 0 262Z" fill="url(#goldGrad1)"/>
+</svg>
+
+<svg class="corner-bottom-right" viewBox="0 0 540 360" aria-hidden="true">
+<defs>
+<linearGradient id="goldGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" stop-color="#8d6516"/>
+<stop offset="50%" stop-color="#dfb853"/>
+<stop offset="100%" stop-color="#f7e39c"/>
+</linearGradient>
+<linearGradient id="navyGrad2" x1="0%" y1="100%" x2="100%" y2="0%">
+<stop offset="0%" stop-color="#031126"/>
+<stop offset="100%" stop-color="#0e2c52"/>
+</linearGradient>
+</defs>
+<path d="M540 360 L70 360 C255 305 390 185 540 20Z" fill="url(#goldGrad2)"/>
+<path d="M540 360 L125 360 C295 310 415 200 540 65Z" fill="url(#navyGrad2)"/>
+<path d="M235 360 C355 305 450 220 540 120 L540 155 C460 245 375 318 275 360Z" fill="url(#goldGrad2)"/>
+</svg>
+
+<div class="cert-content">
+
+<header class="cert-header">
+<div class="brand">
+
+<svg class="brand-shield" viewBox="0 0 72 82" aria-hidden="true">
+<defs>
+<linearGradient id="shieldGold" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" stop-color="#f3da8a"/>
+<stop offset="50%" stop-color="#c49428"/>
+<stop offset="100%" stop-color="#8b6214"/>
+</linearGradient>
+</defs>
+<path d="M36 3 L67 15 V41 C67 60 53 73 36 79 C19 73 5 60 5 41 V15Z" fill="#071e3d" stroke="url(#shieldGold)" stroke-width="4"/>
+<path d="M27 36 V29 A9 9 0 0 1 45 29 V36" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
+<rect x="22" y="35" width="28" height="22" rx="4" fill="#fff"/>
+<circle cx="36" cy="44" r="3" fill="#071e3d"/>
+<path d="M36 46 L34.5 52 H37.5Z" fill="#071e3d"/>
+</svg>
+
+<div class="brand-text">
+<div class="brand-name">
+<span class="brand-cyber">Cyber</span><span class="brand-academy">Academy</span>
+</div>
+<div class="brand-tagline">PROFESSIONAL TRAINING</div>
+</div>
+</div>
+
+<svg class="header-laurel" viewBox="0 0 120 110" aria-hidden="true">
+<defs>
+<linearGradient id="laurelGold" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" stop-color="#f5df93"/>
+<stop offset="55%" stop-color="#c5962a"/>
+<stop offset="100%" stop-color="#8b6214"/>
+</linearGradient>
+</defs>
+<g fill="url(#laurelGold)">
+<ellipse cx="34" cy="82" rx="11" ry="5" transform="rotate(-35 34 82)"/>
+<ellipse cx="25" cy="70" rx="12" ry="5.5" transform="rotate(-50 25 70)"/>
+<ellipse cx="20" cy="56" rx="12" ry="5.5" transform="rotate(-65 20 56)"/>
+<ellipse cx="20" cy="42" rx="12" ry="5.5" transform="rotate(-80 20 42)"/>
+<ellipse cx="25" cy="28" rx="11" ry="5" transform="rotate(-95 25 28)"/>
+<ellipse cx="34" cy="17" rx="10" ry="4.8" transform="rotate(-112 34 17)"/>
+<ellipse cx="86" cy="82" rx="11" ry="5" transform="rotate(35 86 82)"/>
+<ellipse cx="95" cy="70" rx="12" ry="5.5" transform="rotate(50 95 70)"/>
+<ellipse cx="100" cy="56" rx="12" ry="5.5" transform="rotate(65 100 56)"/>
+<ellipse cx="100" cy="42" rx="12" ry="5.5" transform="rotate(80 100 42)"/>
+<ellipse cx="95" cy="28" rx="11" ry="5" transform="rotate(95 95 28)"/>
+<ellipse cx="86" cy="17" rx="10" ry="4.8" transform="rotate(112 86 17)"/>
+</g>
+<polygon fill="url(#laurelGold)" points="60,26 63.2,32.6 70.5,33.7 65.2,38.8 66.5,46 60,42.6 53.5,46 54.8,38.8 49.5,33.7 56.8,32.6"/>
+<polygon fill="url(#laurelGold)" points="44,44 46.2,48.5 51.2,49.2 47.6,52.7 48.5,57.7 44,55.3 39.5,57.7 40.4,52.7 36.8,49.2 41.8,48.5"/>
+<polygon fill="url(#laurelGold)" points="76,44 78.2,48.5 83.2,49.2 79.6,52.7 80.5,57.7 76,55.3 71.5,57.7 72.4,52.7 68.8,49.2 73.8,48.5"/>
+</svg>
+</header>
+
+<section class="cert-main">
+<h1 class="cert-title">Certificate of Completion</h1>
+<p class="cert-subtitle">This certificate is proudly presented to</p>
+
+<div class="recipient-name" id="studentName">Student Name</div>
+
+<div class="gold-divider">
+<span class="line"></span>
+<span class="diamond"></span>
+<span class="line"></span>
+</div>
+
+<p class="course-intro">For successfully completing the course</p>
+
+<div class="ribbon-wrapper">
+<span class="ribbon-tail ribbon-tail-left"></span>
+<div class="ribbon-banner">
+<span class="course-name" id="courseName">Course Name</span>
+</div>
+<span class="ribbon-tail ribbon-tail-right"></span>
+</div>
+
+<p class="dedication-text">Demonstrating dedication and commitment to learning.</p>
+</section>
+
+<section class="cert-meta">
+<div class="meta-item">
+<svg class="meta-icon" viewBox="0 0 28 28" aria-hidden="true">
+<rect x="3" y="5" width="22" height="20" rx="3" fill="#071e3d"/>
+<rect x="6" y="11" width="16" height="11" rx="1.5" fill="#fff"/>
+<rect x="8" y="2" width="3" height="5" rx="1" fill="#c5962a"/>
+<rect x="17" y="2" width="3" height="5" rx="1" fill="#c5962a"/>
+</svg>
+<div class="meta-text">
+<span class="meta-label">Completion Date:</span>
+<span class="meta-value" id="completionDate">Date</span>
+</div>
+</div>
+
+<div class="meta-divider"></div>
+
+<div class="meta-item">
+<svg class="meta-icon" viewBox="0 0 28 28" aria-hidden="true">
+<path d="M6 3H17L23 9V25H6Z" fill="#071e3d"/>
+<path d="M17 3V9H23" fill="#c5962a"/>
+<rect x="9" y="13" width="10" height="2" rx="1" fill="#fff"/>
+<rect x="9" y="17" width="8" height="2" rx="1" fill="#fff"/>
+</svg>
+<div class="meta-text">
+<span class="meta-label">Certificate ID:</span>
+<span class="meta-value" id="certificateId">CA-000000</span>
+</div>
+</div>
+</section>
+
+<footer class="cert-footer">
+
+<div class="signature-block">
+<div class="signature-script">M Amir</div>
+<div class="signature-line"></div>
+<div class="signature-role">Cybersecurity &amp; Networking Instructor</div>
+</div>
+
+<div class="seal-block">
+<svg class="seal-svg" viewBox="0 0 130 145" aria-hidden="true">
+<defs>
+<linearGradient id="sealGold" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" stop-color="#fae59c"/>
+<stop offset="45%" stop-color="#c9992c"/>
+<stop offset="100%" stop-color="#875d10"/>
+</linearGradient>
+</defs>
+<polygon points="34,76 52,76 42,138 24,126" fill="#c9992c"/>
+<polygon points="96,76 78,76 88,138 106,126" fill="#9c7118"/>
+<circle cx="65" cy="56" r="44" fill="url(#sealGold)" stroke="#fff2bd" stroke-width="2"/>
+<circle cx="65" cy="56" r="37" fill="none" stroke="#7d560d" stroke-width="1.5" stroke-dasharray="3 2"/>
+<circle cx="65" cy="56" r="31" fill="url(#sealGold)" stroke="#fff0b3" stroke-width="1.5"/>
+<path d="M57 52V45A8 8 0 0 1 73 45V52" fill="none" stroke="#071e3d" stroke-width="3.5" stroke-linecap="round"/>
+<rect x="52" y="51" width="26" height="19" rx="3" fill="#071e3d"/>
+<circle cx="65" cy="59" r="2.5" fill="#f5df93"/>
+</svg>
+</div>
+
+<div class="qr-block">
+<div class="qr-frame">
+<div id="qrcode"></div>
+</div>
+<div class="verify-label">Verify Certificate</div>
+</div>
+
+</footer>
+</div>
+</article>
+</div>
+
+<div class="actions">
+<button onclick="window.print()">Print / Download PDF</button>
+<button onclick="window.location.href='./dashboard.html'">Back to Dashboard</button>
+</div>
+
+<script type="module">
+
+import { supabase } from './supabase-config.js';
+
+const params = new URLSearchParams(window.location.search);
+const certificateId = params.get('certificateId');
+
+const certificateElement = document.querySelector('.certificate');
+const message = document.createElement('p');
+
+message.style.cssText =
+    'color:white;text-align:center;margin:20px;font-family:Arial;';
+
+document.querySelector('.page-wrapper').after(message);
+
+async function loadCertificate() {
+
+    if (!certificateId) {
+        certificateElement.style.display = 'none';
+        message.textContent = 'Certificate ID is missing.';
+        return;
+    }
+
+    const { data, error } = await supabase
+        .from('certificates')
+        .select('certificate_id, student_name, course_name, issue_date')
+        .eq('certificate_id', certificateId)
+        .maybeSingle();
+
+    if (error || !data) {
+        certificateElement.style.display = 'none';
+        message.textContent = 'Certificate not found or invalid.';
+        return;
+    }
+
+    document.getElementById('studentName').textContent =
+        data.student_name;
+
+    document.getElementById('courseName').textContent =
+        data.course_name;
+
+    document.getElementById('certificateId').textContent =
+        data.certificate_id;
+
+    const dateParts = data.issue_date.split('-');
+
+    const formattedDate = new Date(
+        Number(dateParts[0]),
+        Number(dateParts[1]) - 1,
+        Number(dateParts[2])
+    ).toLocaleDateString('en-GB', {
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric'
+    });
+
+    document.getElementById('completionDate').textContent =
+        formattedDate;
+
+    const verifyURL = new URL(
+        './verify.html',
+        window.location.href
+    );
+
+    verifyURL.searchParams.set(
+        'id',
+        data.certificate_id
+    );
+
+    const qrContainer = document.getElementById('qrcode');
+    qrContainer.innerHTML = '';
+
+    if (window.QRCode) {
+
+     
+new QRCode(qrContainer, {
+    text: verifyURL.href,
+    width: 200,
+    height: 200,
+    colorDark: '#071e3d',
+    colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.H
+});
+
+setTimeout(() => {
+    const canvas = qrContainer.querySelector('canvas');
+
+    if (canvas) {
+        const qrImage = document.createElement('img');
+
+        qrImage.src = canvas.toDataURL('image/png');
+        qrImage.alt = 'Certificate Verification QR Code';
+        qrImage.style.width = '72px';
+        qrImage.style.height = '72px';
+        qrImage.style.display = 'block';
+
+        // Remove existing QR elements before adding one image.
+        qrContainer.innerHTML = '';
+        qrContainer.appendChild(qrImage);
+    }
+}, 500);
+
+} else {
+    qrContainer.textContent = 'QR unavailable';
+}
+}
+
+loadCertificate();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberAcademy | Certificate Verification</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: #041329;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+.card {
+    width: 100%;
+    max-width: 520px;
+    padding: 40px 30px;
+    text-align: center;
+    background: #0d2a52;
+    border: 1px solid #c79628;
+    border-radius: 16px;
+    box-shadow: 0 15px 45px #0008;
+}
+
+.logo {
+    color: #f8e59e;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #cbd5e1;
+    margin-bottom: 30px;
+}
+
+.status {
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.valid {
+    color: #00e6a0;
+}
+
+.invalid {
+    color: #ff6262;
+}
+
+.details {
+    text-align: left;
+    background: #041329;
+    padding: 22px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.details p {
+    margin: 12px 0;
+    color: #e2e8f0;
+    overflow-wrap: anywhere;
+}
+
+.details strong {
+    color: #f8e59e;
+}
+
+.footer {
+    color: #aab8ca;
+    font-size: 12px;
+    margin-top: 28px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="logo">CyberAcademy</div>
+
+    <div class="subtitle">
+        Certificate Verification Portal
+    </div>
+
+    <div id="status" class="status">
+        Verifying Certificate...
+    </div>
+
+    <div id="details" class="details" hidden>
+        <p><strong>Student:</strong> <span id="student"></span></p>
+        <p><strong>Course:</strong> <span id="course"></span></p>
+        <p><strong>Certificate ID:</strong> <span id="certId"></span></p>
+        <p><strong>Issue Date:</strong> <span id="date"></span></p>
+    </div>
+
+    <div class="footer">
+        Official CyberAcademy Certificate Verification
+    </div>
+
+</div>
+
+<script type="module">
+
+import { supabase } from './supabase-config.js';
+
+const params = new URLSearchParams(window.location.search);
+const certificateId = params.get('id');
+
+const status = document.getElementById('status');
+const details = document.getElementById('details');
+
+async function verifyCertificate() {
+
+    if (!certificateId) {
+        status.textContent = 'INVALID CERTIFICATE';
+        status.className = 'status invalid';
+        return;
+    }
+
+    const { data, error } = await supabase
+        .from('certificates')
+        .select('certificate_id, student_name, course_name, issue_date')
+        .eq('certificate_id', certificateId)
+        .maybeSingle();
+
+    if (error || !data) {
+        status.textContent = 'INVALID CERTIFICATE';
+        status.className = 'status invalid';
+        return;
+    }
+
+    status.textContent = '✓ VALID CERTIFICATE';
+    status.className = 'status valid';
+
+    document.getElementById('student').textContent =
+        data.student_name;
+
+    document.getElementById('course').textContent =
+        data.course_name;
+
+    document.getElementById('certId').textContent =
+        data.certificate_id;
+
+    document.getElementById('date').textContent =
+        data.issue_date;
+
+    details.hidden = false;
+}
+
+verifyCertificate();
+
+</script>
+
+</body>
+</html>

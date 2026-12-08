@@ -37,29 +37,19 @@ header {
 }
 
 .logout {
-    background: #26384c;
-    color: white;
+    background: #00e6a0;
+    color: #08111f;
     border: 1px solid #40546b;
     padding: 10px 20px;
     border-radius: 6px;
     cursor: pointer;
+    font-weight: bold;
 }
 
 .container {
     width: 90%;
     max-width: 1200px;
     margin: 35px auto;
-}
-.logout {
-    display: inline-block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    position: relative;
-    z-index: 9999;
-    background: #00e6a0;
-    color: #08111f;
-    font-weight: bold;
-    min-width: 90px;
 }
 
 .welcome {
@@ -182,6 +172,29 @@ header {
     margin-top: 22px;
 }
 
+.certificate-button {
+    display: none;
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    background: transparent;
+    color: #00e6a0;
+    border: 1px solid #00e6a0;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.certificate-button:hover {
+    background: #00e6a0;
+    color: #08111f;
+}
+
+.certificate-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
 #message {
     color: #aab8c8;
     margin-top: 20px;
@@ -263,6 +276,10 @@ footer {
             <a href="networking.html" class="course-button">
                 Continue Learning
             </a>
+
+            <button class="certificate-button" id="networkCertificate">
+                🎓 Get Certificate
+            </button>
         </article>
 
         <article class="course">
@@ -283,6 +300,10 @@ footer {
             <a href="soc.html" class="course-button">
                 Continue Learning
             </a>
+
+            <button class="certificate-button" id="socCertificate">
+                🎓 Get Certificate
+            </button>
         </article>
 
         <article class="course">
@@ -303,6 +324,10 @@ footer {
             <a href="ethical-hacking.html" class="course-button">
                 Continue Learning
             </a>
+
+            <button class="certificate-button" id="ethicalCertificate">
+                🎓 Get Certificate
+            </button>
         </article>
 
     </section>
@@ -326,22 +351,129 @@ const courses = {
         count: 'networkCount',
         percent: 'networkPercent',
         bar: 'networkBar',
+        certificate: 'networkCertificate',
+        title: 'Computer Networking',
         total: 6
     },
+
     soc: {
         count: 'socCount',
         percent: 'socPercent',
         bar: 'socBar',
+        certificate: 'socCertificate',
+        title: 'SOC Analyst',
         total: 6
     },
+
     'ethical-hacking': {
         count: 'ethicalCount',
         percent: 'ethicalPercent',
         bar: 'ethicalBar',
+        certificate: 'ethicalCertificate',
+        title: 'Ethical Hacking',
         total: 6
     }
 };
 
+
+// Generate a unique certificate ID
+function generateCertificateId() {
+    const randomPart = crypto.randomUUID()
+        .replace(/-/g, '')
+        .substring(0, 12)
+        .toUpperCase();
+
+    return 'CA-' + randomPart;
+}
+
+
+// Find or create certificate in Supabase
+async function issueCertificate(courseName, courseTitle, user) {
+
+    message.textContent = 'Checking certificate record...';
+
+    // Check whether certificate already exists
+    const { data: existing, error: searchError } = await supabase
+        .from('certificates')
+        .select('certificate_id, issue_date, student_name, course_name')
+        .eq('user_id', user.id)
+        .eq('course_name', courseTitle)
+        .maybeSingle();
+
+    if (searchError) {
+        message.textContent =
+            'Certificate lookup failed: ' + searchError.message;
+        return;
+    }
+
+    let certificate;
+
+    if (existing) {
+
+        // Reuse existing certificate
+        certificate = existing;
+
+    } else {
+
+        // Create new certificate record
+        const newCertificate = {
+            certificate_id: generateCertificateId(),
+            user_id: user.id,
+            student_name: user.user_metadata.full_name || 'Student',
+            course_name: courseTitle
+        };
+
+        const { data, error } = await supabase
+            .from('certificates')
+            .insert(newCertificate)
+            .select('certificate_id, issue_date, student_name, course_name')
+            .single();
+
+        if (error) {
+            message.textContent =
+                'Certificate creation failed: ' + error.message;
+            return;
+        }
+
+        certificate = data;
+    }
+
+    // Open certificate with permanent database ID
+    const certificateURL = new URL(
+        './certificate.html',
+        window.location.href
+    );
+
+    certificateURL.searchParams.set(
+        'certificateId',
+        certificate.certificate_id
+    );
+
+    certificateURL.searchParams.set(
+        'name',
+        certificate.student_name
+    );
+
+    certificateURL.searchParams.set(
+        'course',
+        certificate.course_name
+    );
+
+    certificateURL.searchParams.set(
+        'issueDate',
+        certificate.issue_date
+    );
+
+    certificateURL.searchParams.set(
+        'email',
+        user.email || ''
+    );
+
+    window.location.href = certificateURL.href;
+}
+
+
+// Load dashboard
 async function loadDashboard() {
 
     const { data: sessionData, error: sessionError } =
@@ -401,6 +533,32 @@ async function loadDashboard() {
         document.getElementById(settings.bar).style.width =
             percentage + '%';
 
+        const certificateButton =
+            document.getElementById(settings.certificate);
+
+        if (completed >= settings.total) {
+
+            certificateButton.style.display = 'block';
+
+            certificateButton.onclick = async () => {
+
+                certificateButton.disabled = true;
+                certificateButton.textContent = 'Please wait...';
+
+                await issueCertificate(
+                    courseName,
+                    settings.title,
+                    user
+                );
+
+                certificateButton.disabled = false;
+                certificateButton.textContent = '🎓 Get Certificate';
+            };
+
+        } else {
+            certificateButton.style.display = 'none';
+        }
+
         totalCompleted += completed;
         totalModules += settings.total;
 
@@ -416,6 +574,8 @@ async function loadDashboard() {
         'Your progress is securely loaded from your student account.';
 }
 
+
+// Logout
 document.getElementById('logout').addEventListener('click', async () => {
 
     const { error } = await supabase.auth.signOut();
