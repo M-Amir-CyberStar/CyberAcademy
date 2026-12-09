@@ -536,9 +536,8 @@ async function loadDashboard() {
         const certificateButton =
             document.getElementById(settings.certificate);
 
-        if (completed >= settings.total) {
-
-            certificateButton.style.display = 'block';
+    if (percentage >= 100) {
+    certificateButton.style.display = 'block';
 
             certificateButton.onclick = async () => {
 
